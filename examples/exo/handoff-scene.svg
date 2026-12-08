@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 562" width="1000" height="562">
+<rect width="1000" height="562" fill="#fff"/>
+<g>
+  <defs><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <symbol id="exo-orb-exo-ai" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#0A0A0A"/>
+  
+  <g clip-path="url(#clip-exo-ai)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.28"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#050505" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-exo-ai"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-exo-ai)"></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-flow-os" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#1A2F6E"/>
+  
+  <g clip-path="url(#clip-flow-os)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#0c1532" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-flow-os"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-flow-os)"><path d="M13 42 q4 -4 8 0 t8 0 t8 0 t8 0 M14 49 q4 -4 8 0 t8 0 t8 0 t7 0" stroke="#9DB7FF" stroke-opacity=".7" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#12214d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-deal-os" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#10B981"/>
+  
+  <g clip-path="url(#clip-deal-os)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#07533a" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-deal-os"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-deal-os)"><path d="M14 44 L30 52 L46 44 M30 52 L30 60 M22 40 L30 52 L38 40" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" fill="none" stroke-linejoin="round"/></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#0b825a" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-exa" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#60A5FA"/>
+  
+  <g clip-path="url(#clip-exa)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#2b4a71" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-exa"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-exa)"><g fill="#fff" fill-opacity=".7"><circle cx="21" cy="48" r="4"/><circle cx="28" cy="45" r="5.2"/><circle cx="36" cy="48" r="4"/><rect x="19" y="48" width="20" height="4" rx="2"/></g></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#4373af" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-aura" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#7C3AED"/>
+  
+  <g clip-path="url(#clip-aura)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#381a6b" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-aura"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-aura)"><g fill="#fff" fill-opacity=".8"><circle cx="18" cy="44" r=".9"/><circle cx="26" cy="50" r="1.2"/><circle cx="34" cy="43" r=".8"/><circle cx="40" cy="51" r="1"/><circle cx="30" cy="57" r=".8"/></g><path d="M15 52 C22 42 36 58 45 46" stroke="#C4B5FD" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#5729a6" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-launch" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#F97316"/>
+  
+  <g clip-path="url(#clip-launch)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#70340a" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-launch"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-launch)"><path d="M30 60 C20 54 25 47 30 40 C35 47 40 54 30 60 Z" fill="#FBBF24" fill-opacity=".95"/><path d="M30 60 C26 56 28 52 30 48 C32 52 34 56 30 60 Z" fill="#DC2626" fill-opacity=".9"/></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#ae510f" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="exo-orb-concierge" viewBox="0 0 60 84"><g filter="url(#ink)">
+  <ellipse cx="30" cy="32" rx="20.5" ry="26" fill="none" stroke="#94A3B8" stroke-width="9.4"/>
+  <ellipse cx="30" cy="32" rx="20.5" ry="26" fill="none" stroke="#CBD5E1" stroke-width="6.6"/>
+  <path d="M14 44 C15 52 21 56.5 30 57" fill="none" stroke="#E6C873" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".9"/>
+  <path d="M13 24 C14 14 21 8.5 28 8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="23.2" cy="7.9" r="2.3" fill="#1e293b"/><circle cx="36.8" cy="7.9" r="2.3" fill="#1e293b"/>
+  <path d="M24 57 L21 82 M36 57 L39 82" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></symbol>
+</g>
+
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#ea580c" stroke-width="2"/></marker></defs>
+<g filter="url(#ink)" font-family="Caveat, Kalam, 'Segoe Print', cursive" font-size="30">
+  <!-- Exo AI carries a sealed SOP envelope -->
+  <use href="#exo-orb-exo-ai" x="170" y="250" width="100" height="140"/>
+  <rect x="258" y="304" width="70" height="46" fill="#fff" stroke="#1b1b1b" stroke-width="2.4"/>
+  <path d="M258 304 L293 332 L328 304" fill="none" stroke="#1b1b1b" stroke-width="2.4"/>
+  <!-- path -->
+  <path d="M350 300 C440 250 520 250 610 300" fill="none" stroke="#ea580c" stroke-width="3.4" marker-end="url(#ah)"/>
+  <!-- EXA with a gallery shelf -->
+  <use href="#exo-orb-exa" x="660" y="250" width="100" height="140"/>
+  <g stroke="#1b1b1b" stroke-width="2.4" fill="none"><path d="M790 250 L790 392 M890 250 L890 392 M790 300 L890 300 M790 350 L890 350 M790 250 L890 250"/></g>
+  <rect x="800" y="262" width="22" height="36" fill="none" stroke="#1b1b1b" stroke-width="2"/><rect x="830" y="266" width="26" height="32" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+  <rect x="802" y="312" width="30" height="36" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+  <path d="M170 392 L900 392" stroke="#1b1b1b" stroke-width="2.2" fill="none"/>
+  <text x="200" y="215" fill="#dc2626">one-off, only in a chat</text>
+  <text x="400" y="232" fill="#ea580c">becomes a page</text>
+  <text x="790" y="232" fill="#2563eb">now queryable</text>
+  <text x="250" y="440" fill="#1b1b1b">Exo AI</text><text x="676" y="440" fill="#60a5fa">EXA</text>
+</g></svg>

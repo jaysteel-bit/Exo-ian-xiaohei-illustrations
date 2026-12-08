@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 84" width="240" height="336" role="img" aria-label="Exo Academy (EXA)">
+  <title>Exo Academy (EXA): Knowledge / training / living SOPs</title>
+  <defs><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#60A5FA"/>
+  
+  <g clip-path="url(#clip-exa)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#2b4a71" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-exa"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-exa)"><g fill="#fff" fill-opacity=".7"><circle cx="21" cy="48" r="4"/><circle cx="28" cy="45" r="5.2"/><circle cx="36" cy="48" r="4"/><rect x="19" y="48" width="20" height="4" rx="2"/></g></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#4373af" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+</svg>

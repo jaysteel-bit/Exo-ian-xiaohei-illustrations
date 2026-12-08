@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 84" width="240" height="336" role="img" aria-label="Exo Launch">
+  <title>Exo Launch: Marketing / content / demand gen</title>
+  <defs><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#ink)">
+  <path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z" fill="#F97316"/>
+  
+  <g clip-path="url(#clip-launch)">
+    <path d="M20 17 C22 10 38 9 41 17 C41 21 36 23 30 23 C24 23 20 21 20 17 Z" fill="#fff" fill-opacity="0.38"/>
+    <path d="M30 10 L30 23 M21 15 C27 18 33 18 40 15 M22 20 C27 17 33 17 39 20" stroke="#70340a" stroke-width="1.1" fill="none" stroke-opacity=".75"/>
+  </g>
+  <clipPath id="clip-launch"><path d="M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z"/></clipPath>
+  <g clip-path="url(#clip-launch)"><path d="M30 60 C20 54 25 47 30 40 C35 47 40 54 30 60 Z" fill="#FBBF24" fill-opacity=".95"/><path d="M30 60 C26 56 28 52 30 48 C32 52 34 56 30 60 Z" fill="#DC2626" fill-opacity=".9"/></g>
+  <circle cx="22" cy="28" r="3.6" fill="#fff"/><circle cx="37" cy="28" r="3.6" fill="#fff"/>
+  <path d="M22 61 L19 82 M38 61 L41 82" stroke="#ae510f" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+</svg>
