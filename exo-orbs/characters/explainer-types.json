@@ -1,9 +1,9 @@
 {
   "version": 1,
   "default": "learning-exa",
-  "borderWidthPx": 3,
+  "borderWidthPx": 5,
   "borderStyle": "solid",
-  "note": "Single source of truth for explainer types. The builder, the QA gate, the legend and the Flow OS component all read this file. Colors reuse orb/ink colors so nothing new is invented, except company-wide (Google-style spectrum), urgent (the existing red callout ink) and it-code (beige, chosen for visibility).",
+  "note": "Single source of truth for explainer types. The builder, the QA gate, the legend and the Flow OS component all read this file. Colors reuse orb/ink colors so nothing new is invented, except company-wide (Google-style spectrum), urgent (the existing red callout ink) and it-code (beige, chosen for visibility). Border width: 5px for the solid types, 3px for company-wide.",
   "types": [
     {
       "id": "learning-exa",
@@ -60,7 +60,7 @@
       "decidedBy": "jay (wrote \"badge\", read as beige)",
       "meaning": "IT and code related: systems, repos, deploys, tooling.",
       "useWhen": "the reader is an engineer or the subject is infrastructure",
-      "note": "A beige darker than a pale sand so a 3px line reads on white (contrast about 2.1:1, similar to the light blue)."
+      "note": "A beige darker than a pale sand so a 5px line reads on white (contrast about 2.1:1, similar to the light blue)."
     },
     {
       "id": "finance",
@@ -94,7 +94,8 @@
       "decidedBy": "jay",
       "meaning": "Company-wide and strategy matters that span every department.",
       "useWhen": "leadership, cross-company direction, anything for everyone",
-      "note": "Not a single color: a thin repeating diagonal gradient border (blue, red, yellow, green) flowing around the frame, so every edge shows all four colors on any page length. Same 3px width as every other type."
+      "note": "Not a single color: a thin repeating diagonal gradient border (blue, red, yellow, green) flowing around the frame, so every edge shows all four colors on any page length. Kept at 3px while the solid types are 5px."
     }
-  ]
+  ],
+  "spectrumBorderWidthPx": 3
 }

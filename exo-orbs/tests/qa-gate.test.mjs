@@ -18,8 +18,8 @@ const mutations = {
 Object.assign(mutations, {
   "type-missing": (h) => h.replace(/<meta name="exo:type"[^>]*>/, ""),
   "type-unknown": (h) => h.replace('name="exo:type" content="learning-exa"', 'name="exo:type" content="banana"'),
-  "border-wrong-color": (h) => h.replace("border:3px solid #60A5FA", "border:3px solid #10B981"),
-  "border-missing": (h) => h.replace("border:3px solid #60A5FA", "border:0"),
+  "border-wrong-color": (h) => h.replace("border:5px solid #60A5FA", "border:5px solid #10B981"),
+  "border-missing": (h) => h.replace("border:5px solid #60A5FA", "border:0"),
 });
 const expect = { "type-missing": ["type-missing"], "type-unknown": ["type-unknown"], "border-wrong-color": ["border-color"], "border-missing": ["border-missing"], "font-fallback-and-cursive": ["font-generic", "font-external"], "wall-of-text-no-visual": ["no-visual", "wall-of-text"], "character-redrawn-inline": ["redrawn-character"], "sprite-edited": ["sprite-modified"], "horizontal-overflow": ["overflow-x"], "tiny-label-and-overlap": ["text-too-small"] };
 
@@ -47,6 +47,11 @@ for (const [label, type, want] of [["missing", undefined, "missing"], ["unknown"
 // company-wide gradient border passes; a solid fake of it is rejected
 const cw = join(tmp, "company-wide.html"); writeFileSync(cw, buildPage({ ...page, type: "company-wide" }));
 const rc = run(cw); console.log(`company-wide gradient border passes: ${rc.code === 0 ? "ok" : "FAIL"}`); if (rc.code !== 0) { bad++; console.log(rc.out); }
-const fake = join(tmp, "company-wide-solid.html"); writeFileSync(fake, readFileSync(cw, "utf8").replace(/border:3px solid transparent;background:[^"]*border-box/, "border:3px solid #0A0A0A"));
+const fake = join(tmp, "company-wide-solid.html"); writeFileSync(fake, readFileSync(cw, "utf8").replace(/border:3px solid transparent;background:[^"]*border-box/, "border:5px solid #0A0A0A"));
 const rf = run(fake); const okf = rf.code === 1 && rf.out.includes("[border-color]"); console.log(`company-wide with a plain black border is rejected: ${okf ? "ok" : "FAIL"}`); if (!okf) bad++;
+// border widths: solid types 5px, company-wide 3px; a 3px solid border is too thin
+const thin = join(tmp, "solid-3px.html"); writeFileSync(thin, good.replace("border:5px solid #60A5FA", "border:3px solid #60A5FA"));
+const rt = run(thin); const okt = rt.code === 1 && rt.out.includes("[border-missing]"); console.log(`solid border left at 3px is rejected: ${okt ? "ok" : "FAIL"}`); if (!okt) bad++;
+const thick = join(tmp, "company-wide-5px.html"); writeFileSync(thick, readFileSync(cw, "utf8").replace("border:3px solid transparent", "border:5px solid transparent"));
+const rk = run(thick); const okk = rk.code === 1 && rk.out.includes("[border-missing]"); console.log(`company-wide spectrum thickened to 5px is rejected: ${okk ? "ok" : "FAIL"}`); if (!okk) bad++;
 process.exit(bad ? 1 : 0);

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { renderScene, defsSvg } from "./lib/scene.mjs";
 import { fontFaceCss, HAND_STACK } from "./lib/fonts.mjs";
 import { launch } from "./lib/browser.mjs";
-import { typeError, TYPES, TYPE_CONFIG, BORDER_PX, isGradient } from "./lib/types.mjs";
+import { typeError, TYPES, TYPE_CONFIG, BORDER_PX, borderPx, isGradient } from "./lib/types.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -31,7 +31,7 @@ const spec = loaded;
 const te = typeError(spec.type, "scene"); if (te) { console.error(te); process.exit(1); }
 let r;
 try { r = renderScene(spec); } catch (e) { console.error(e.message); process.exit(1); }
-const T = TYPES[spec.type], bw = BORDER_PX;
+const T = TYPES[spec.type], bw = borderPx(spec.type); // SVG units == CSS px at 1000px wide: 5 for solid types, 3 for company-wide
 const borderRect = isGradient(spec.type)
   ? `<defs><linearGradient id="tb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="562">${T.gradient.concat(T.gradient[0]).map((c, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect x="${bw / 2}" y="${bw / 2}" width="${1000 - bw}" height="${562 - bw}" rx="14" fill="none" stroke="url(#tb)" stroke-width="${bw}" data-type-border="${spec.type}"/>`
   : `<rect x="${bw / 2}" y="${bw / 2}" width="${1000 - bw}" height="${562 - bw}" rx="14" fill="none" stroke="${T.color}" stroke-width="${bw}" data-type-border="${spec.type}"/>`;

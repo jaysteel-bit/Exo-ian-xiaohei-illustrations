@@ -8,14 +8,14 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { launch } from "./lib/browser.mjs";
-import { TYPES, typeError, hexToRgb, hexToArr, isGradient, contrastOnWhite, BORDER_PX } from "./lib/types.mjs";
+import { TYPES, typeError, hexToRgb, hexToArr, isGradient, contrastOnWhite, BORDER_PX, SPECTRUM_BORDER_PX, borderPx } from "./lib/types.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const THRESH = {
   maxWordsPerParagraph: 40, maxWordsPerPanel: 80, minSceneToTextAreaDesktop: 1.2, minSceneHeightMobile: 170,
   minLabelPxMobile: 12, minSlotPxMobile: 10, minBodyPx: 13, minEmptyCells: 0.4, inkPct: [1.2, 10],
   allowedFonts: ["ExoHand", "ExoBody"],
-  minBorderContrast: 2.0, borderWidthRange: [2, 4],
+  minBorderContrast: 2.0, borderWidthTolerance: 0.6, // solid types must be 5px, company-wide 3px (+-0.6px)
 };
 
 const args = process.argv.slice(2);
@@ -73,7 +73,7 @@ function canonicalSymbols() {
 const TYPES_FOR_PAGE = Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, { ...t, rgb: t.gradient ? null : hexToRgb(t.color), gradientRgb: t.gradient ? t.gradient.map(hexToRgb) : null }]));
 
 async function inPage(page, vw, canon) {
-  return page.evaluate(({ vw, canon, T, types }) => {
+  return page.evaluate(({ vw, canon, T, types, solidPx, spectrumPx }) => {
     let frameInfo = null;
     const typeErr = (type, where) => (type ? (types[type] ? null : `${where} type "${type}" is unknown`) : `${where} is missing (required)`);
     const out = [];
@@ -178,7 +178,8 @@ async function inPage(page, vw, canon) {
           if (fr.dataset.type !== mt) f("fail", "type-mismatch", `frame data-type "${fr.dataset.type}" != "${mt}"`);
           for (const side of ["Top", "Right", "Bottom", "Left"]) {
             const w = parseFloat(cs[`border${side}Width`]), st = cs[`border${side}Style`];
-            if (st !== "solid" || !(w >= T.borderWidthRange[0] && w <= T.borderWidthRange[1])) f("fail", "border-missing", `frame ${side.toLowerCase()} border is ${st} ${w}px; need thin solid ${T.borderWidthRange.join("-")}px`);
+            const want = T2.gradient ? spectrumPx : solidPx;
+            if (st !== "solid" || !(Math.abs(w - want) <= T.borderWidthTolerance)) f("fail", "border-missing", `frame ${side.toLowerCase()} border is ${st} ${w}px; type "${mt}" needs a solid ${want}px border`);
           }
           if (!T2.gradient) {
             for (const side of ["Top", "Right", "Bottom", "Left"]) if (cs[`border${side}Color`] !== T2.rgb) f("fail", "border-color", `type "${mt}" needs border ${T2.color} (${T2.rgb}) but ${side.toLowerCase()} border is ${cs[`border${side}Color`]}`);
@@ -201,7 +202,7 @@ async function inPage(page, vw, canon) {
     const st = document.querySelector('meta[name="exo:status"]')?.content;
     if (!["draft", "promoted"].includes(st)) f("fail", "status", `meta exo:status must be draft|promoted (got ${st})`);
     return { out, totalWords, panels: panels.length, frameInfo };
-  }, { vw, canon, T: THRESH, types: TYPES_FOR_PAGE });
+  }, { vw, canon, T: THRESH, types: TYPES_FOR_PAGE, solidPx: BORDER_PX, spectrumPx: SPECTRUM_BORDER_PX });
 }
 
 if (target && !imagePath) {
@@ -228,7 +229,7 @@ if (target && !imagePath) {
       const dsf = shot.width / vw, mt = await page.locator('meta[name="exo:type"]').getAttribute("content");
       const T2 = TYPES[mt];
       const px = (x, y) => { const i = (Math.round(y * dsf) * shot.width + Math.round(x * dsf)) * 4; return [shot.data[i], shot.data[i + 1], shot.data[i + 2]]; };
-      const m = BORDER_PX / 2, fx = frameInfo.x, fy = frameInfo.y, fw = frameInfo.w, fh = frameInfo.h;
+      const m = borderPx(mt) / 2, fx = frameInfo.x, fy = frameInfo.y, fw = frameInfo.w, fh = frameInfo.h;
       const pts = [[fx + fw * 0.5, fy + m], [fx + fw * 0.5, fy + fh - m], [fx + m, fy + Math.min(fh * 0.5, 4000)], [fx + fw - m, fy + Math.min(fh * 0.5, 4000)], [fx + fw * 0.25, fy + m], [fx + fw * 0.75, fy + fh - m]];
       const samples = pts.map(([x, y]) => px(x, y));
       const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);

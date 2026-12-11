@@ -2,7 +2,7 @@
 
 ![legend](../characters/border-legend.png)
 
-Source of truth: `characters/explainer-types.json`. Border = thin solid 3px frame around the page. Every page also shows a type chip with the name, so color is never the only signal.
+Source of truth: `characters/explainer-types.json`. Border = thin solid 5px frame around the page (3px for the company-wide spectrum). Every page also shows a type chip with the name, so color is never the only signal.
 
 | `type` | Border | Use for | Decided by |
 |---|---|---|---|
@@ -20,5 +20,5 @@ Rules
 - `type` is required on every page spec and every gallery entry. Unsure? Use `learning-exa` (most explainers are blue).
 - The builder refuses a missing/unknown type; the QA gate fails on a missing/unknown type, a border color that does not match the type, a missing/thick/hidden border, or a missing type chip.
 - Urgent red is the same red as the red callout ink in drawings. Border = whole page; callout = one warning word inside a drawing. Do not use a red callout to mean "this page is urgent": set `type: "urgent"`.
-- `company-wide` is a thin repeating diagonal gradient (blue, red, yellow, green) painted in the border box, still 3px wide.
-- `it-code` beige is `#C2AB74`: darker than pale sand so a 3px line is visible on white (contrast about 2.2:1, like the light blue).
+- `company-wide` is a thin repeating diagonal gradient (blue, red, yellow, green) painted in the border box, still 3px wide (thinner than the solid borders).
+- `it-code` beige is `#C2AB74`: darker than pale sand so a 5px line is visible on white (contrast about 2.2:1, like the light blue).
