@@ -6,6 +6,7 @@ Every sketch or explainer that should live in the Exa Gallery (Flow OS Routines 
 {
   "id": "2026-12-08__flow-os__needs-you-loop",
   "kind": "sketch | explainer | sop | character",
+  "type": "learning-exa",
   "title": "Needs-you loop",
   "summary": "One sentence in plain words",
   "characters": ["exo-ai", "flow-os"],
@@ -20,6 +21,8 @@ Every sketch or explainer that should live in the Exa Gallery (Flow OS Routines 
   "promotion": null
 }
 ```
+
+`type` is REQUIRED: one of `learning-exa | learning-flow | urgent | marketing | sales | it-code | finance | people | company-wide` (the page border; legend in `references/border-legend.md`). Unsure: `learning-exa`. It must equal the `type` in the page spec. Schema: `schema/gallery-entry.schema.json`.
 
 `characters` values are ids from `characters/roster.json`; `departments` are namespaces from the same file.
 

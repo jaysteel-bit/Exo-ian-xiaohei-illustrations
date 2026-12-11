@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "default": "learning-exa",
+  "borderWidthPx": 3,
+  "borderStyle": "solid",
+  "note": "Single source of truth for explainer types. The builder, the QA gate, the legend and the Flow OS component all read this file. Colors reuse orb/ink colors so nothing new is invented, except company-wide (Google-style spectrum), urgent (the existing red callout ink) and it-code (beige, chosen for visibility).",
+  "types": [
+    {
+      "id": "learning-exa",
+      "label": "Learning (EXA)",
+      "color": "#60A5FA",
+      "colorName": "EXA blue",
+      "default": true,
+      "decidedBy": "jay",
+      "meaning": "Gallery and overall learning: how things work, orientation, concepts. The default, most explainers are this.",
+      "useWhen": "unsure, or anything that teaches rather than directs"
+    },
+    {
+      "id": "learning-flow",
+      "label": "Learning (Flow)",
+      "color": "#1A2F6E",
+      "colorName": "Flow OS navy",
+      "decidedBy": "jay",
+      "meaning": "Task-learning: actions, doing, step-by-step how-to for a job.",
+      "useWhen": "the reader will go and do the task next"
+    },
+    {
+      "id": "urgent",
+      "label": "Urgent",
+      "color": "#DC2626",
+      "colorName": "alert red",
+      "decidedBy": "jay",
+      "meaning": "Urgent and/or important: a problem in a business process or workflow, a difficult endeavor or issue (client, system, etc.) where a human or AI must take caution.",
+      "useWhen": "someone should stop and read this before acting",
+      "note": "Same red as the red callout ink in drawings (#dc2626). The border is the page frame and the callout is a word inside a drawing, and every page also carries a type chip with the name, so color is never the only signal. Keep red callouts for the single warning in a drawing; do not rely on them to mean the page is urgent."
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing",
+      "color": "#F97316",
+      "colorName": "Exo Launch orange",
+      "decidedBy": "jay",
+      "meaning": "Marketing, content, campaigns, brand.",
+      "useWhen": "the topic belongs to Exo Launch"
+    },
+    {
+      "id": "sales",
+      "label": "Sales",
+      "color": "#10B981",
+      "colorName": "Deal OS emerald",
+      "decidedBy": "jay",
+      "meaning": "Sales-specific: pipeline, quotes, customers, deals.",
+      "useWhen": "the topic belongs to Deal OS"
+    },
+    {
+      "id": "it-code",
+      "label": "IT / Code",
+      "color": "#C2AB74",
+      "colorName": "beige",
+      "decidedBy": "jay (wrote \"badge\", read as beige)",
+      "meaning": "IT and code related: systems, repos, deploys, tooling.",
+      "useWhen": "the reader is an engineer or the subject is infrastructure",
+      "note": "A beige darker than a pale sand so a 3px line reads on white (contrast about 2.1:1, similar to the light blue)."
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "color": "#14532D",
+      "colorName": "Finance forest green",
+      "decidedBy": "extension",
+      "meaning": "Finance: pricing math, cash, books.",
+      "useWhen": "the topic belongs to Finance"
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "color": "#7C3AED",
+      "colorName": "AURA violet",
+      "decidedBy": "extension",
+      "meaning": "People: hiring, talent, onboarding.",
+      "useWhen": "the topic belongs to AURA AI"
+    },
+    {
+      "id": "company-wide",
+      "label": "Company-wide",
+      "color": "spectrum",
+      "colorName": "Google-style spectrum",
+      "gradient": [
+        "#4285F4",
+        "#EA4335",
+        "#FBBC05",
+        "#34A853"
+      ],
+      "decidedBy": "jay",
+      "meaning": "Company-wide and strategy matters that span every department.",
+      "useWhen": "leadership, cross-company direction, anything for everyone",
+      "note": "Not a single color: a thin repeating diagonal gradient border (blue, red, yellow, green) flowing around the frame, so every edge shows all four colors on any page length. Same 3px width as every other type."
+    }
+  ]
+}

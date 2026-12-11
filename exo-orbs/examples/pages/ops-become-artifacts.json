@@ -1,6 +1,7 @@
 {
   "id": "2026-12-10__flow-os__ops-become-artifacts",
-  "eyebrow": "Flow OS + EXA · system explainer",
+  "type": "learning-exa",
+  "eyebrow": "Flow OS + EXA \u00b7 system explainer",
   "title": "Every task leaves an artifact behind",
   "lede": "Today finished work vanishes into chats. The goal: logging happens as a byproduct of doing the work, so everything stays queryable.",
   "status": "draft",

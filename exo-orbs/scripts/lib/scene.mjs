@@ -1,4 +1,5 @@
 // Scene spec -> SVG. Characters are ALWAYS drawn with <use href="#exo-orb-ID"> from the canonical sprite (never redrawn).
+import { TYPES } from "./types.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,6 +27,7 @@ export function validateScene(spec) {
   const E = (m) => errors.push(m);
   if (!spec || typeof spec !== "object") return { errors: ["scene is not an object"], warns };
   for (const k of ["id", "alt", "idea", "metaphor"]) if (!spec[k] || typeof spec[k] !== "string") E(`missing "${k}" (string)`);
+  if (spec.type !== undefined && !TYPES[spec.type]) E(`scene type "${spec.type}" is unknown. Allowed: ${Object.keys(TYPES).join(", ")}`);
   if (spec.idea && spec.idea.split(/\s+/).length > 28) E("idea must be one short sentence (<= 28 words)");
   if (spec.metaphor && spec.metaphor.split(/\s+/).length > 28) E("metaphor must be one physical image (<= 28 words)");
   const chars = spec.characters || [], props = spec.props || [], arrows = spec.arrows || [], labels = spec.labels || [];

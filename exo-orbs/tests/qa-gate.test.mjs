@@ -15,7 +15,13 @@ const mutations = {
   "horizontal-overflow": (h) => h.replace("<main>", '<main><div style="width:900px;height:10px;background:#eee"></div>'),
   "tiny-label-and-overlap": (h) => h.replace(/font-size="36\.0"/g, 'font-size="14.0"'),
 };
-const expect = { "font-fallback-and-cursive": ["font-generic", "font-external"], "wall-of-text-no-visual": ["no-visual", "wall-of-text"], "character-redrawn-inline": ["redrawn-character"], "sprite-edited": ["sprite-modified"], "horizontal-overflow": ["overflow-x"], "tiny-label-and-overlap": ["text-too-small"] };
+Object.assign(mutations, {
+  "type-missing": (h) => h.replace(/<meta name="exo:type"[^>]*>/, ""),
+  "type-unknown": (h) => h.replace('name="exo:type" content="learning-exa"', 'name="exo:type" content="banana"'),
+  "border-wrong-color": (h) => h.replace("border:3px solid #60A5FA", "border:3px solid #10B981"),
+  "border-missing": (h) => h.replace("border:3px solid #60A5FA", "border:0"),
+});
+const expect = { "type-missing": ["type-missing"], "type-unknown": ["type-unknown"], "border-wrong-color": ["border-color"], "border-missing": ["border-missing"], "font-fallback-and-cursive": ["font-generic", "font-external"], "wall-of-text-no-visual": ["no-visual", "wall-of-text"], "character-redrawn-inline": ["redrawn-character"], "sprite-edited": ["sprite-modified"], "horizontal-overflow": ["overflow-x"], "tiny-label-and-overlap": ["text-too-small"] };
 
 const run = (file) => { const r = spawnSync(process.execPath, [join(root, "scripts/qa-explainer.mjs"), file, "--out", join(tmp, "out")], { encoding: "utf8" }); return { code: r.status, out: r.stdout + r.stderr }; };
 let bad = 0;
@@ -29,4 +35,18 @@ for (const [name, fn] of Object.entries(mutations)) {
   console.log(`bad fixture "${name}" is rejected with ${expect[name].join("+")}: ${ok ? "ok" : "FAIL " + (r.code === 0 ? "(passed!)" : "missing " + missing.join(","))}`);
   if (!ok) { bad++; console.log(r.out.split("\n").filter((l) => l.includes("FAIL")).join("\n")); }
 }
+
+// builder rejects missing / unknown type
+const { buildPage } = await import("../scripts/build-explainer.mjs");
+const page = JSON.parse(readFileSync(join(root, "examples/pages/ops-become-artifacts.json"), "utf8"));
+for (const [label, type, want] of [["missing", undefined, "missing"], ["unknown", "banana", "unknown"]]) {
+  let msg = ""; try { buildPage({ ...page, type }); } catch (e) { msg = e.message; }
+  const ok = msg.includes(want) && msg.includes("learning-exa");
+  console.log(`builder rejects ${label} type: ${ok ? "ok" : "FAIL"}`); if (!ok) bad++;
+}
+// company-wide gradient border passes; a solid fake of it is rejected
+const cw = join(tmp, "company-wide.html"); writeFileSync(cw, buildPage({ ...page, type: "company-wide" }));
+const rc = run(cw); console.log(`company-wide gradient border passes: ${rc.code === 0 ? "ok" : "FAIL"}`); if (rc.code !== 0) { bad++; console.log(rc.out); }
+const fake = join(tmp, "company-wide-solid.html"); writeFileSync(fake, readFileSync(cw, "utf8").replace(/border:3px solid transparent;background:[^"]*border-box/, "border:3px solid #0A0A0A"));
+const rf = run(fake); const okf = rf.code === 1 && rf.out.includes("[border-color]"); console.log(`company-wide with a plain black border is rejected: ${okf ? "ok" : "FAIL"}`); if (!okf) bad++;
 process.exit(bad ? 1 : 0);

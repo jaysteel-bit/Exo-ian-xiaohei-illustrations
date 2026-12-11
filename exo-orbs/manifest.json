@@ -15,5 +15,6 @@
     "render",
     "qa",
     "deliver"
-  ]
+  ],
+  "explainerTypes": "characters/explainer-types.json"
 }

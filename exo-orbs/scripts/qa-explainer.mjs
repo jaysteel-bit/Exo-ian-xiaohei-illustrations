@@ -8,12 +8,14 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { launch } from "./lib/browser.mjs";
+import { TYPES, typeError, hexToRgb, hexToArr, isGradient, contrastOnWhite, BORDER_PX } from "./lib/types.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const THRESH = {
   maxWordsPerParagraph: 40, maxWordsPerPanel: 80, minSceneToTextAreaDesktop: 1.2, minSceneHeightMobile: 170,
   minLabelPxMobile: 12, minSlotPxMobile: 10, minBodyPx: 13, minEmptyCells: 0.4, inkPct: [1.2, 10],
   allowedFonts: ["ExoHand", "ExoBody"],
+  minBorderContrast: 2.0, borderWidthRange: [2, 4],
 };
 
 const args = process.argv.slice(2);
@@ -68,8 +70,12 @@ function canonicalSymbols() {
   return map;
 }
 
+const TYPES_FOR_PAGE = Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, { ...t, rgb: t.gradient ? null : hexToRgb(t.color), gradientRgb: t.gradient ? t.gradient.map(hexToRgb) : null }]));
+
 async function inPage(page, vw, canon) {
-  return page.evaluate(({ vw, canon, T }) => {
+  return page.evaluate(({ vw, canon, T, types }) => {
+    let frameInfo = null;
+    const typeErr = (type, where) => (type ? (types[type] ? null : `${where} type "${type}" is unknown`) : `${where} is missing (required)`);
     const out = [];
     const f = (level, code, msg, where = "") => out.push({ level, code, msg, where });
     const doc = document.documentElement;
@@ -160,13 +166,42 @@ async function inPage(page, vw, canon) {
       }
       if (texts.length > 9) f("fail", "too-many-labels", `${id}: ${texts.length} texts (max 9)`, id);
     });
+    // 7. explainer type + border
+    {
+      const mt = document.querySelector('meta[name="exo:type"]')?.content, bt = document.body.dataset.type, fr = document.querySelector("[data-exo-frame]");
+      const te = typeErr(mt, "meta exo:type"); if (te) f("fail", mt ? "type-unknown" : "type-missing", te);
+      else {
+        if (bt !== mt) f("fail", "type-mismatch", `body data-type "${bt}" != meta exo:type "${mt}"`);
+        if (!fr) f("fail", "border-missing", "no [data-exo-frame] element: every explainer needs the type border frame");
+        else {
+          const cs = getComputedStyle(fr), T2 = types[mt];
+          if (fr.dataset.type !== mt) f("fail", "type-mismatch", `frame data-type "${fr.dataset.type}" != "${mt}"`);
+          for (const side of ["Top", "Right", "Bottom", "Left"]) {
+            const w = parseFloat(cs[`border${side}Width`]), st = cs[`border${side}Style`];
+            if (st !== "solid" || !(w >= T.borderWidthRange[0] && w <= T.borderWidthRange[1])) f("fail", "border-missing", `frame ${side.toLowerCase()} border is ${st} ${w}px; need thin solid ${T.borderWidthRange.join("-")}px`);
+          }
+          if (!T2.gradient) {
+            for (const side of ["Top", "Right", "Bottom", "Left"]) if (cs[`border${side}Color`] !== T2.rgb) f("fail", "border-color", `type "${mt}" needs border ${T2.color} (${T2.rgb}) but ${side.toLowerCase()} border is ${cs[`border${side}Color`]}`);
+          } else {
+            const bi = cs.backgroundImage;
+            if (!/conic-gradient|linear-gradient/.test(bi) || !T2.gradientRgb.every((c) => bi.includes(c))) f("fail", "border-color", `type "${mt}" needs a gradient border with ${T2.gradient.join(", ")}; got background-image: ${bi.slice(0, 120)}`);
+            if (cs.backgroundClip && !/border-box/.test(cs.backgroundClip)) f("fail", "border-color", "gradient must paint the border box");
+          }
+          if (!document.querySelector("[data-type-chip]")) f("fail", "type-chip", "missing the type chip: color must never be the only signal");
+          else if (document.querySelector("[data-type-chip]").textContent.trim() !== T2.label) f("fail", "type-chip", `type chip says "${document.querySelector("[data-type-chip]").textContent.trim()}" but type "${mt}" is labelled "${T2.label}"`);
+          const r = fr.getBoundingClientRect(), mr = document.querySelector("main")?.getBoundingClientRect();
+          if (!mr || mr.left < r.left || mr.right > r.right + 1) f("fail", "border-missing", "frame does not enclose the page content");
+          frameInfo = { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
+        }
+      }
+    }
     // 6. meta
     if (!document.querySelector('meta[name="viewport"]')) f("fail", "viewport", "missing <meta name=viewport>");
     if (!document.documentElement.lang) f("warn", "lang", "missing <html lang>");
     const st = document.querySelector('meta[name="exo:status"]')?.content;
     if (!["draft", "promoted"].includes(st)) f("fail", "status", `meta exo:status must be draft|promoted (got ${st})`);
-    return { out, totalWords, panels: panels.length };
-  }, { vw, canon, T: THRESH });
+    return { out, totalWords, panels: panels.length, frameInfo };
+  }, { vw, canon, T: THRESH, types: TYPES_FOR_PAGE });
 }
 
 if (target && !imagePath) {
@@ -183,10 +218,28 @@ if (target && !imagePath) {
     await page.goto("file://" + file);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
-    const { out, totalWords, panels } = await inPage(page, vw, canon);
+    const { out, totalWords, panels, frameInfo } = await inPage(page, vw, canon);
     out.forEach((r) => { if (!results.some((x) => x.code === r.code && x.msg === r.msg)) add(r.level, r.code, r.msg, `${vw}px ${r.where}`.trim()); });
     await page.screenshot({ path: join(outDir, `${name}-${vw}.png`), fullPage: true });
     summary[vw] = { totalWords, panels };
+    if (frameInfo) {
+      // what the reader actually sees: sample border pixels from the screenshot
+      const shot = decode(await page.screenshot({ fullPage: true }));
+      const dsf = shot.width / vw, mt = await page.locator('meta[name="exo:type"]').getAttribute("content");
+      const T2 = TYPES[mt];
+      const px = (x, y) => { const i = (Math.round(y * dsf) * shot.width + Math.round(x * dsf)) * 4; return [shot.data[i], shot.data[i + 1], shot.data[i + 2]]; };
+      const m = BORDER_PX / 2, fx = frameInfo.x, fy = frameInfo.y, fw = frameInfo.w, fh = frameInfo.h;
+      const pts = [[fx + fw * 0.5, fy + m], [fx + fw * 0.5, fy + fh - m], [fx + m, fy + Math.min(fh * 0.5, 4000)], [fx + fw - m, fy + Math.min(fh * 0.5, 4000)], [fx + fw * 0.25, fy + m], [fx + fw * 0.75, fy + fh - m]];
+      const samples = pts.map(([x, y]) => px(x, y));
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      if (samples.every((c) => dist(c, [255, 255, 255]) < 12)) add("fail", "border-invisible", "border pixels are white in the screenshot: the border is not visible", `${vw}px`);
+      else if (!T2.gradient) { const want = hexToArr(T2.color); const off = samples.filter((c) => dist(c, want) > 40); if (off.length > 1) add("fail", "border-color", `rendered border pixels do not match ${T2.color} (e.g. rgb(${off[0]}))`, `${vw}px`); }
+      else {
+        const hit = T2.gradient.filter((g) => pts.concat([[fx + fw * 0.5, fy + m], [fx + m, fy + fh * 0.5]]).some(([x, y]) => dist(px(x, y), hexToArr(g)) < 90));
+        const hues = new Set(samples.map((c) => (c[0] > c[2] + 60 && c[1] > 150 ? "y" : c[0] > 180 && c[1] < 120 ? "r" : c[2] > 180 && c[0] < 140 ? "b" : c[1] > 130 && c[0] < 120 && c[2] < 120 ? "g" : "?")));
+        if (hues.size < 3 && hit.length < 3) add("fail", "border-color", `company-wide border should show the blue/red/yellow/green spectrum; sampled hues: ${[...hues].join(",")}`, `${vw}px`);
+      }
+    }
     if (vw === 1280) {
       // whitespace / ink per scene (raster check of what the reader sees)
       const scenes = await page.locator("svg.scene").all();

@@ -3,40 +3,293 @@
   "$comment": "Documentation schema. The enforced rules live in scripts/lib/scene.mjs (validateScene) and the numbers below must match its LIMITS. Canvas is 1000x562; coordinates are canvas units; `at` is the bottom-centre (feet) of the thing.",
   "title": "Exo orbs scene spec (one drawing = one idea)",
   "type": "object",
-  "required": ["id", "alt", "idea", "metaphor", "characters"],
+  "required": [
+    "id",
+    "type",
+    "alt",
+    "idea",
+    "metaphor",
+    "characters"
+  ],
   "properties": {
-    "id": { "type": "string" },
-    "alt": { "type": "string", "description": "What a screen reader should hear. Not drawn." },
-    "idea": { "type": "string", "description": "ONE sentence, <= 28 words: what the reader should understand." },
-    "metaphor": { "type": "string", "description": "ONE physical image, <= 28 words: e.g. 'a conveyor belt that ends over a hole in the floor'." },
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "learning-exa",
+        "learning-flow",
+        "urgent",
+        "marketing",
+        "sales",
+        "it-code",
+        "finance",
+        "people",
+        "company-wide"
+      ],
+      "description": "REQUIRED explainer type; sets the page border (characters/explainer-types.json). Unsure: learning-exa. Inside a page spec, a scene's type is optional but must equal the page type."
+    },
+    "alt": {
+      "type": "string",
+      "description": "What a screen reader should hear. Not drawn."
+    },
+    "idea": {
+      "type": "string",
+      "description": "ONE sentence, <= 28 words: what the reader should understand."
+    },
+    "metaphor": {
+      "type": "string",
+      "description": "ONE physical image, <= 28 words: e.g. 'a conveyor belt that ends over a hole in the floor'."
+    },
     "characters": {
-      "type": "array", "minItems": 1, "maxItems": 3,
-      "items": { "type": "object", "required": ["ref", "at", "h", "doing"],
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "at",
+          "h",
+          "doing"
+        ],
         "properties": {
-          "ref": { "enum": ["exo-ai", "flow-os", "deal-os", "finance", "exa", "aura", "launch", "concierge"] },
-          "at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-          "h": { "type": "number", "minimum": 110, "description": "height in canvas units; 150-240 reads well" },
-          "doing": { "type": "string", "description": "the physical action; a character that only stands there is rejected by review" },
-          "arms": { "type": "array", "items": { "type": "object", "required": ["hand", "to"], "properties": { "hand": { "enum": ["left", "right"] }, "to": { "type": "array", "items": { "type": "number" } }, "bend": { "type": "number" } } } },
-          "flip": { "type": "boolean" }, "rot": { "type": "number" }, "front": { "type": "boolean" }
-        } }
+          "ref": {
+            "enum": [
+              "exo-ai",
+              "flow-os",
+              "deal-os",
+              "finance",
+              "exa",
+              "aura",
+              "launch",
+              "concierge"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "h": {
+            "type": "number",
+            "minimum": 110,
+            "description": "height in canvas units; 150-240 reads well"
+          },
+          "doing": {
+            "type": "string",
+            "description": "the physical action; a character that only stands there is rejected by review"
+          },
+          "arms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "hand",
+                "to"
+              ],
+              "properties": {
+                "hand": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "bend": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "flip": {
+            "type": "boolean"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "front": {
+            "type": "boolean"
+          }
+        }
+      }
     },
     "props": {
-      "type": "array", "maxItems": 8,
-      "items": { "type": "object", "required": ["ref", "at", "w"],
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "at",
+          "w"
+        ],
         "properties": {
-          "ref": { "enum": ["paper", "papers", "cabinet", "box", "machine", "funnel", "shelf", "envelope", "tag", "coins", "ledger", "stamp", "magnifier", "screen", "folder", "burst", "scale", "conveyor", "hole", "card", "bubble", "timeline"] },
-          "at": { "type": "array", "items": { "type": "number" } }, "w": { "type": "number" }, "h": { "type": "number", "description": "required for fluid props: conveyor, hole, card, bubble, timeline" },
-          "slots": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 14 }, "description": "text printed ON the prop, e.g. cabinet d1/d2/d3, shelf r1/r2/r3, tag text, ledger left, card text, machine panel, screen caption" },
-          "opts": { "type": "object", "description": "scale: tilt -1..1, pans [coins|tag|paper|box,...]; bubble: dashed; timeline: ticks[]" },
-          "flip": { "type": "boolean" }, "rot": { "type": "number" }, "front": { "type": "boolean" }
-        } }
+          "ref": {
+            "enum": [
+              "paper",
+              "papers",
+              "cabinet",
+              "box",
+              "machine",
+              "funnel",
+              "shelf",
+              "envelope",
+              "tag",
+              "coins",
+              "ledger",
+              "stamp",
+              "magnifier",
+              "screen",
+              "folder",
+              "burst",
+              "scale",
+              "conveyor",
+              "hole",
+              "card",
+              "bubble",
+              "timeline"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "w": {
+            "type": "number"
+          },
+          "h": {
+            "type": "number",
+            "description": "required for fluid props: conveyor, hole, card, bubble, timeline"
+          },
+          "slots": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 14
+            },
+            "description": "text printed ON the prop, e.g. cabinet d1/d2/d3, shelf r1/r2/r3, tag text, ledger left, card text, machine panel, screen caption"
+          },
+          "opts": {
+            "type": "object",
+            "description": "scale: tilt -1..1, pans [coins|tag|paper|box,...]; bubble: dashed; timeline: ticks[]"
+          },
+          "flip": {
+            "type": "boolean"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "front": {
+            "type": "boolean"
+          }
+        }
+      }
     },
-    "arrows": { "type": "array", "maxItems": 6, "items": { "type": "object", "required": ["from", "to"], "properties": { "from": { "type": "array" }, "to": { "type": "array" }, "bend": { "type": "number" }, "color": { "enum": ["orange", "red", "blue", "black"] }, "dashed": { "type": "boolean" } } } },
+    "arrows": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "array"
+          },
+          "to": {
+            "type": "array"
+          },
+          "bend": {
+            "type": "number"
+          },
+          "color": {
+            "enum": [
+              "orange",
+              "red",
+              "blue",
+              "black"
+            ]
+          },
+          "dashed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
     "labels": {
-      "type": "array", "maxItems": 4,
-      "items": { "type": "object", "required": ["text", "at"], "properties": { "text": { "type": "string", "maxLength": 24, "description": "<= 4 words" }, "at": { "type": "array" }, "color": { "enum": ["black", "red", "orange", "blue"] }, "size": { "enum": ["m", "l"] }, "anchor": { "enum": ["start", "middle", "end"] }, "underline": { "type": "boolean" }, "pointer": { "type": "array" } } }
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "at"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "<= 4 words"
+          },
+          "at": {
+            "type": "array"
+          },
+          "color": {
+            "enum": [
+              "black",
+              "red",
+              "orange",
+              "blue"
+            ]
+          },
+          "size": {
+            "enum": [
+              "m",
+              "l"
+            ]
+          },
+          "anchor": {
+            "enum": [
+              "start",
+              "middle",
+              "end"
+            ]
+          },
+          "underline": {
+            "type": "boolean"
+          },
+          "pointer": {
+            "type": "array"
+          }
+        }
+      }
     }
   },
-  "$defs": { "limits": { "characters": 3, "props": 8, "arrows": 6, "freeLabels": 4, "slotTexts": 6, "totalTexts": 9, "labelChars": 24, "labelWords": 4, "slotChars": 14, "minCharacterHeight": 110 } }
+  "$defs": {
+    "limits": {
+      "characters": 3,
+      "props": 8,
+      "arrows": 6,
+      "freeLabels": 4,
+      "slotTexts": 6,
+      "totalTexts": 9,
+      "labelChars": 24,
+      "labelWords": 4,
+      "slotChars": 14,
+      "minCharacterHeight": 110
+    }
+  }
 }

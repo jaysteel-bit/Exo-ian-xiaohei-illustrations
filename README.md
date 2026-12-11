@@ -4,6 +4,8 @@ Exo's hand-drawn sketch characters and explainer style. **Exo AI** (the original
 
 ![Exo orbs character sheet](exo-orbs/characters/character-sheet.png)
 
+![Explainer type borders](exo-orbs/characters/border-legend.png)
+
 | Character | Color | Department |
 |---|---|---|
 | Exo AI | obsidian black | orchestrator |
@@ -19,7 +21,7 @@ Eyes stay on every orb: this internal comic library is exempt from the brand boo
 
 ## Use it (mandatory pipeline)
 
-1. Write a **scene spec** (`exo-orbs/references/scene-spec.md`): one idea, one physical metaphor, characters that act, short labels.
+1. Pick the explainer **`type`** (it sets the page border color; unsure = `learning-exa`; legend `exo-orbs/characters/border-legend.png`) and write a **scene spec** (`exo-orbs/references/scene-spec.md`): one idea, one physical metaphor, characters that act, short labels.
 2. Characters only via the canonical sprite `<use href="#exo-orb-flow-os">`; objects only from the prop library. Never redraw.
 3. Render: `node exo-orbs/scripts/build-explainer.mjs page.json --out page.html` or `render-scene.mjs scene.json --png out.png`.
 4. **QA gate**: `node exo-orbs/scripts/qa-explainer.mjs page.html` (390px + 1280px, must print `QA PASS`). Setup: `cd exo-orbs && npm install`. Self-test: `npm test`.
@@ -41,6 +43,7 @@ exo-orbs/
   fonts/                     Patrick Hand + Atkinson Hyperlegible (SIL OFL), embedded into pages
   scripts/build-orbs.mjs     rebuilds the SVGs and the sheet
   scripts/render-scene.mjs, build-explainer.mjs, scene-to-prompt.mjs   spec -> drawing / page / image prompt
+  scripts/build-legend.mjs   rebuilds the type-border legend from characters/explainer-types.json
   scripts/qa-explainer.mjs   the QA gate; tests/qa-gate.test.mjs proves it rejects bad output
   integrations/flow-os/      draft Exa Gallery integration
 examples/

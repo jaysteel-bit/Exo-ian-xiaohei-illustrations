@@ -5,6 +5,7 @@ One JSON object per drawing (`schema/scene.schema.json`, enforced by `scripts/li
 ```json
 {
   "id": "leak",
+  "type": "urgent",
   "alt": "Exo AI loads papers onto a conveyor that ends over a hole.",
   "idea": "Finished work leaves no trace anyone can search.",
   "metaphor": "A conveyor belt that ends over a hole in the floor.",
@@ -17,6 +18,8 @@ One JSON object per drawing (`schema/scene.schema.json`, enforced by `scripts/li
   "labels": [{ "text": "never found again", "at": [820, 538], "color": "red" }]
 }
 ```
+
+`type` is required (explainer type, sets the page border; see `references/border-legend.md`). Unsure: `"learning-exa"`. Inside a page spec the scene may omit it, but it must equal the page `type`. `render-scene.mjs` refuses a scene without a type and draws the border around the PNG/SVG.
 
 ## Hard limits (the renderer refuses anything beyond these)
 | Thing | Limit |

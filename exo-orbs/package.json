@@ -7,7 +7,8 @@
     "build": "node scripts/build-orbs.mjs",
     "qa": "node scripts/qa-explainer.mjs",
     "test": "node tests/qa-gate.test.mjs",
-    "build:previews": "node scripts/build-previews.mjs"
+    "build:previews": "node scripts/build-previews.mjs",
+    "build:legend": "node scripts/build-legend.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.49.0"
