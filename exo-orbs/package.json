@@ -1,0 +1,18 @@
+{
+  "name": "exo-orbs",
+  "version": "0.2.0-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-orbs.mjs",
+    "qa": "node scripts/qa-explainer.mjs",
+    "test": "node tests/qa-gate.test.mjs",
+    "build:previews": "node scripts/build-previews.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

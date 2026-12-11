@@ -1,25 +1,25 @@
-# Image-generation prompt (one sketch per call, any tool)
+# Image-generation prompt (hero art path only)
 
-Fill the brackets. Keep everything else. Generate each sketch separately; never combine several in one image.
-Pull `{CHARACTER}` fields from `characters/roster.json`.
+Default is the deterministic scene renderer (`references/scene-spec.md`). Use an image model only when richer art is wanted, and only through this strict path:
 
+1. Write the scene spec first (`references/scene-spec.md`).
+2. `node scripts/scene-to-prompt.mjs scene.json` prints the full prompt (style, exact characters, exact words, colour roles, forbidden list). Do not paraphrase it.
+3. **Attach reference images**: `characters/svg/<id>.png` for each character in the spec. The prompt tells the model to copy them exactly. Without reference images the characters come out uglier and different every time.
+4. One sketch per call, never several in one image.
+5. Run `node scripts/qa-explainer.mjs --image out.png` (white background, ink 1.2-10%, at least 40% empty cells, drawing fills the frame). Regenerate on FAIL; the failing reason says what to change.
+6. Text fixes: "Edit the provided image. Remove only [text]. Preserve everything else exactly."
+
+## Style block (what the script emits, shown for reference)
 ```
-A 16:9 landscape explanatory sketch, in English.
-Pure white background, thin black hand-drawn ink lines with a slight wobble, lots of empty space (at least 35%).
-Main character: "{CHARACTER.name}", a small solid {CHARACTER.color.name} ({CHARACTER.color.base}) bean-shaped creature
-with two white dot eyes, thin legs, a curved window-pane reflection on its upper body, deadpan expression.
-{IF concierge: an open pearl-silver ring with two small dark dot eyes on the band, thin legs, a faint champagne glint inside the ring.}
-It earnestly [CORE ACTION].
-Metaphor: [ONE IDEA in one sentence].
-{OPTIONAL second character, same rules, its own color.}
-Add 3-6 short handwritten English notes (2-6 words each): [NOTE 1 (red)], [NOTE 2 (orange)], [NOTE 3 (blue)].
-Red only for problems/key reminders, orange only for paths/arrows, blue only for system notes. Black for everything else.
-No title text, no corner labels, no flowchart boxes, no UI screenshots, no gradients, shadows or textures,
-not cute, not a commercial illustration, not a slide.
+A 16:9 landscape explanatory sketch, ONE image, in English.
+Pure white background (no texture, grey, gradient, shadow). Thin black hand-drawn ink linework with a slight wobble.
+At least 50% of the frame is empty white space. The drawing fills about 75-90% of the width.
+Metaphor (draw this one physical image, nothing else): {metaphor}
+Characters (use the attached reference images; keep exact shape, color and face): {from roster + spec}
+Objects / arrows / handwritten text: exactly as listed in the spec, nothing else.
+Orange only for arrows/paths, red only for the one warning, blue only for the system note.
+Not allowed: PPT/infographic look, flowchart boxes, UI screenshots, cute mascot style, shading, gradients, extra characters, extra words.
 ```
-
-Edits: "Edit the provided image. Remove only [text]. Preserve everything else exactly."
-If the tool supports reference images, attach `characters/svg/<id>.svg` (rasterised) and say "match this character exactly".
 
 ## Shot list format (when no image is wanted yet)
 `placement | topic | core meaning | structure type | actor(s) | what the actor does | suggested notes`

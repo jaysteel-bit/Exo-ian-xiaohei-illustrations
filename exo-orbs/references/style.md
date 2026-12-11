@@ -30,3 +30,8 @@ Workflow (input, process, output) / system part (3-5 modules, one action) / befo
 2. Turn the system into a low-tech object: broken machine, cardboard box, drawer, funnel, scale, mailbox, well, ladder, pipe, gate, turntable, black box, hole punch.
 3. Make the character do the work: stuck in the machine, pulling the wrong wire, guarding the gate, carrying, mending, weighing, recording, stuffing something into an odd device.
 Use 1-2 objects, not a pile. Never copy a previous composition unless explicitly asked.
+
+## Fonts (HTML/SVG)
+- Sketch text: **Patrick Hand** (SIL OFL), body: **Atkinson Hyperlegible** (SIL OFL). Both are embedded as base64 woff2 by `scripts/build-explainer.mjs` (`fonts/`). No Google Fonts link, no CDN: pages work offline and on any phone.
+- Stacks: `"ExoHand","Patrick Hand","Comic Neue","Segoe Print",sans-serif` and `"ExoBody","Atkinson Hyperlegible",system-ui,sans-serif`. **Never** `cursive` or `fantasy`: on phones those map to a script face, which is the "weird cursive" failure.
+- Mobile layout holds at 390px: one column, 16:9 drawing at width 100%, scene text >= 12px at that width. QA enforces it.

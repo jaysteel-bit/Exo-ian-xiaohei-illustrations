@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fontFaceCss, HAND_STACK } from "./lib/fonts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const roster = JSON.parse(readFileSync(join(root, "characters/roster.json"), "utf8"));
@@ -31,6 +32,7 @@ const substance = {
   "exo-ai": ``,
   "flow-os": `<path d="M13 42 q4 -4 8 0 t8 0 t8 0 t8 0 M14 49 q4 -4 8 0 t8 0 t8 0 t7 0" stroke="#9DB7FF" stroke-opacity=".7" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
   "deal-os": `<path d="M14 44 L30 52 L46 44 M30 52 L30 60 M22 40 L30 52 L38 40" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" fill="none" stroke-linejoin="round"/>`,
+  "finance": `<g fill="#E6C873" stroke="#0b2d18" stroke-width=".7"><ellipse cx="22" cy="55" rx="7" ry="2.4"/><ellipse cx="22" cy="52" rx="7" ry="2.4"/><ellipse cx="22" cy="49" rx="7" ry="2.4"/><ellipse cx="38" cy="55" rx="7" ry="2.4"/><ellipse cx="38" cy="52" rx="7" ry="2.4"/></g><path d="M27 41 L30 44 L36 38" stroke="#E6C873" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   "exa": `<g fill="#fff" fill-opacity=".7"><circle cx="21" cy="48" r="4"/><circle cx="28" cy="45" r="5.2"/><circle cx="36" cy="48" r="4"/><rect x="19" y="48" width="20" height="4" rx="2"/></g>`,
   "aura": `<g fill="#fff" fill-opacity=".8"><circle cx="18" cy="44" r=".9"/><circle cx="26" cy="50" r="1.2"/><circle cx="34" cy="43" r=".8"/><circle cx="40" cy="51" r="1"/><circle cx="30" cy="57" r=".8"/></g><path d="M15 52 C22 42 36 58 45 46" stroke="#C4B5FD" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
   "launch": `<path d="M30 60 C20 54 25 47 30 40 C35 47 40 54 30 60 Z" fill="#FBBF24" fill-opacity=".95"/><path d="M30 60 C26 56 28 52 30 48 C32 52 34 56 30 60 Z" fill="#DC2626" fill-opacity=".9"/>`,
@@ -62,7 +64,7 @@ function ring(c) {
 }
 
 const drawn = (c) => (c.form === "ring" ? ring(c) : bean(c));
-const inkFilter = `<filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+const inkFilter = `<filter id="ink" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 
 mkdirSync(join(root, "characters/svg"), { recursive: true });
 for (const c of roster.characters) {
@@ -90,8 +92,8 @@ ${roster.characters.map((c) => `  <symbol id="exo-orb-${c.id}" viewBox="0 0 60 8
 // Character sheet (white page, sketch style, handwritten notes)
 const card = (c) => `
   <figure>
-    <svg viewBox="0 0 60 84" width="170" height="238"><use href="#exo-orb-${c.id}"/></svg>
-    <h2>${c.name}</h2>
+    <svg viewBox="0 0 60 84" width="150" height="210"><use href="#exo-orb-${c.id}"/></svg>
+    <h2>${c.name}</h2>${c.fullName && c.fullName !== c.name ? `<p class="full">${c.fullName}</p>` : ""}
     <p class="dept" style="color:${c.id === "concierge" ? "#64748B" : c.color.base === "#0A0A0A" ? "#111" : c.color.base}">${c.department}</p>
     <p class="one">${c.oneWord}</p>
     <p class="meta">${c.color.name} <code>${c.color.base}</code>${c.namespace ? ` &middot; ns <code>${c.namespace}</code>` : ""}</p>
@@ -99,16 +101,16 @@ const card = (c) => `
 writeFileSync(
   join(root, "characters/character-sheet.html"),
   `<!doctype html><html><head><meta charset="utf-8"><title>Exo orbs: character sheet</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
-<style>
-  html,body{margin:0;background:#fff;color:#1b1b1b;font-family:"Caveat","Kalam","Segoe Print",cursive}
+<style>${fontFaceCss()}
+  html,body{margin:0;background:#fff;color:#1b1b1b;font-family:${HAND_STACK}}
   .sheet{width:1600px;height:900px;box-sizing:border-box;padding:48px 72px;position:relative}
-  h1{font-size:44px;margin:0 0 4px;font-weight:700}
+  h1{font-size:48px;margin:0 0 4px;font-weight:400}
   .sub{font-size:24px;color:#2563eb;margin:0 0 18px}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:60px;align-items:start}
+  .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;margin-top:60px;align-items:start}
   figure{margin:0;text-align:center}
-  figure h2{font-size:30px;margin:6px 0 0;line-height:1}
-  .dept{font-size:20px;margin:4px 0 0;line-height:1.05;font-weight:700;min-height:46px}
+  figure h2{font-size:32px;margin:6px 0 0;line-height:1;font-weight:400}
+  .dept{font-size:21px;margin:4px 0 0;line-height:1.05;min-height:46px}
+  .full{font-size:17px;margin:0;color:#777}
   .one{font-size:26px;margin:2px 0;color:#ea580c}
   .meta{min-height:30px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#555;margin:2px 0}
   code{font-family:inherit}
@@ -118,11 +120,11 @@ writeFileSync(
 ${readFileSync(join(root, "characters/exo-orbs-symbols.svg"), "utf8")}
 <div class="sheet">
   <h1>The Exo orbs</h1>
-  <p class="sub">one intelligence, six departments. same hand, different color.</p>
+  <p class="sub">one intelligence, seven departments. same hand, different color.</p>
   <div class="grid">${roster.characters.map(card).join("")}</div>
   <div class="note" style="left:96px;top:640px;color:#dc2626">&uarr; the one who draws everything</div>
-  <div class="note" style="left:520px;top:700px;color:#ea580c">&rarr; colors from the brand spec, in order of the VSL &rarr;</div>
-  <div class="note" style="left:1230px;top:640px;color:#2563eb">an open ring, not a sphere</div>
+  <div class="note" style="left:560px;top:700px;color:#ea580c">&rarr; colors from the brand spec; Finance is new &rarr;</div>
+  <div class="note" style="left:1280px;top:640px;color:#2563eb">an open ring, not a sphere</div>
   <div class="foot">Prototype v${roster.version}. Style adapted from Ian Xiaohei Illustrations by Ian (MIT), see NOTICE.md. Department colors: Exo Enterprise/assets/brand/Department-Orb-Specs.md. Namespaces are draft; Flow OS diff-vocabulary.md wins.</div>
 </div></body></html>
 `,

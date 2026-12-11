@@ -1,0 +1,366 @@
+{
+  "id": "2026-12-10__flow-os__ops-become-artifacts",
+  "eyebrow": "Flow OS + EXA · system explainer",
+  "title": "Every task leaves an artifact behind",
+  "lede": "Today finished work vanishes into chats. The goal: logging happens as a byproduct of doing the work, so everything stays queryable.",
+  "status": "draft",
+  "chips": [
+    "Flow OS",
+    "EXA"
+  ],
+  "sections": [
+    {
+      "heading": "Today, finished work falls in a hole",
+      "caption": "A fix, a call, a one-off decision: done, then buried in a thread nobody can search.",
+      "scene": {
+        "id": "leak",
+        "alt": "Exo AI loads finished papers onto a conveyor belt that ends over a floor hole. Papers drop into the hole.",
+        "idea": "Finished work leaves no trace anyone can search.",
+        "metaphor": "A conveyor belt that ends over a hole in the floor.",
+        "characters": [
+          {
+            "ref": "exo-ai",
+            "at": [
+              120,
+              470
+            ],
+            "h": 230,
+            "doing": "loading finished papers onto the belt",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  236,
+                  322
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "conveyor",
+            "at": [
+              480,
+              380
+            ],
+            "w": 560,
+            "h": 56
+          },
+          {
+            "ref": "papers",
+            "at": [
+              250,
+              322
+            ],
+            "w": 84
+          },
+          {
+            "ref": "paper",
+            "at": [
+              420,
+              326
+            ],
+            "w": 54
+          },
+          {
+            "ref": "paper",
+            "at": [
+              560,
+              326
+            ],
+            "w": 54
+          },
+          {
+            "ref": "hole",
+            "at": [
+              850,
+              490
+            ],
+            "w": 240,
+            "h": 56
+          },
+          {
+            "ref": "paper",
+            "at": [
+              800,
+              430
+            ],
+            "w": 54,
+            "rot": 22
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              770,
+              340
+            ],
+            "to": [
+              850,
+              455
+            ],
+            "bend": -0.3,
+            "color": "orange",
+            "dashed": true
+          }
+        ],
+        "labels": [
+          {
+            "text": "work done",
+            "at": [
+              480,
+              236
+            ],
+            "color": "blue"
+          },
+          {
+            "text": "never found again",
+            "at": [
+              820,
+              538
+            ],
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Flow OS files it while the work happens",
+      "caption": "As Exo AI works, Flow OS writes each result as a card. Nobody types anything up afterwards.",
+      "steps": [
+        "Work gets done as usual.",
+        "Flow OS records what changed.",
+        "Each card is saved with who, what and why."
+      ],
+      "scene": {
+        "id": "log",
+        "alt": "Exo AI drops papers into a machine. Flow OS stands beside it. Three labelled cards ride out on a belt.",
+        "idea": "Logging is a side effect of working, not an extra chore.",
+        "metaphor": "A hopper machine that turns messy papers into neat cards as a side effect.",
+        "characters": [
+          {
+            "ref": "exo-ai",
+            "at": [
+              95,
+              480
+            ],
+            "h": 200,
+            "doing": "dropping papers into the hopper",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  236,
+                  246
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "flow-os",
+            "at": [
+              520,
+              480
+            ],
+            "h": 182,
+            "doing": "catching each card at the chute and setting it on the belt",
+            "arms": [
+              {
+                "hand": "left",
+                "to": [
+                  432,
+                  372
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "papers",
+            "at": [
+              268,
+              262
+            ],
+            "w": 84
+          },
+          {
+            "ref": "machine",
+            "at": [
+              330,
+              470
+            ],
+            "w": 220,
+            "slots": {
+              "panel": "log it"
+            }
+          },
+          {
+            "ref": "conveyor",
+            "at": [
+              808,
+              472
+            ],
+            "w": 330,
+            "h": 44
+          },
+          {
+            "ref": "card",
+            "at": [
+              700,
+              426
+            ],
+            "w": 104,
+            "h": 62,
+            "slots": {
+              "text": "choice"
+            }
+          },
+          {
+            "ref": "card",
+            "at": [
+              808,
+              426
+            ],
+            "w": 104,
+            "h": 62,
+            "slots": {
+              "text": "how-to"
+            }
+          },
+          {
+            "ref": "card",
+            "at": [
+              916,
+              426
+            ],
+            "w": 104,
+            "h": 62,
+            "slots": {
+              "text": "result"
+            }
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              580,
+              402
+            ],
+            "to": [
+              636,
+              402
+            ],
+            "bend": 0.0,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "mess in",
+            "at": [
+              110,
+              150
+            ],
+            "color": "orange"
+          },
+          {
+            "text": "no extra step",
+            "at": [
+              470,
+              200
+            ],
+            "color": "blue"
+          },
+          {
+            "text": "neat cards out",
+            "at": [
+              808,
+              320
+            ],
+            "color": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "EXA shelves them so anyone can ask",
+      "caption": "EXA keeps every card on its shelf. Ask a question later and it finds the card, not a chat log.",
+      "steps": [
+        "Open the Exa Gallery.",
+        "Ask in plain words.",
+        "EXA pulls the matching card."
+      ],
+      "scene": {
+        "id": "shelf",
+        "alt": "EXA stands by a three-row shelf of cards holding a magnifying glass, searching for an answer.",
+        "idea": "Because every task became a card, a plain question finds the answer.",
+        "metaphor": "A shelf of filed cards and a magnifying glass.",
+        "characters": [
+          {
+            "ref": "exa",
+            "at": [
+              330,
+              480
+            ],
+            "h": 230,
+            "doing": "searching the shelf with a magnifying glass",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  490,
+                  300
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "shelf",
+            "at": [
+              680,
+              490
+            ],
+            "w": 300,
+            "slots": {
+              "r1": "decisions",
+              "r2": "how-tos",
+              "r3": "results"
+            }
+          },
+          {
+            "ref": "magnifier",
+            "at": [
+              500,
+              340
+            ],
+            "w": 96,
+            "front": true
+          }
+        ],
+        "arrows": [],
+        "labels": [
+          {
+            "text": "what did we decide?",
+            "at": [
+              290,
+              130
+            ],
+            "color": "blue"
+          },
+          {
+            "text": "found in seconds",
+            "at": [
+              830,
+              120
+            ],
+            "color": "orange"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,10 +1,19 @@
 {
   "name": "exo-orbs",
-  "version": "0.1.0-prototype",
+  "version": "0.2.0-prototype",
   "description": "Exo's hand-drawn sketch characters (Exo AI + department orbs) and the explainer style for them. Agent-agnostic.",
   "entry": "SKILL.md",
   "data": "characters/roster.json",
   "build": "node scripts/build-orbs.mjs",
   "license": "MIT (see ../LICENSE); attribution in ../NOTICE.md",
-  "derivedFrom": "https://github.com/helloianneo/ian-xiaohei-illustrations"
+  "derivedFrom": "https://github.com/helloianneo/ian-xiaohei-illustrations",
+  "qa": "node scripts/qa-explainer.mjs page.html",
+  "test": "node tests/qa-gate.test.mjs",
+  "pipeline": [
+    "scene spec",
+    "canonical symbols",
+    "render",
+    "qa",
+    "deliver"
+  ]
 }
