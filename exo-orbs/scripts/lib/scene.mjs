@@ -190,7 +190,7 @@ export function renderScene(spec, { strict = true } = {}) {
   for (let i = 0; i < cb.length; i++) for (let j = i + 1; j < cb.length; j++) { const a = cb[i], b = cb[j]; if (a.x < b.x + b.w - 8 && b.x < a.x + a.w - 8) warns.push(`${a.name} and ${b.name} overlap horizontally`); }
 
 
-  // zoom-to-fit: scale + centre the whole composition so it fills ~85% of the frame (Ian's panels fill 75-95% of the width)
+  // zoom-to-fit: scale + centre the whole composition so it fills ~85% of the frame (reference panels fill 75-95% of the width)
   const boxes = [...bounds.map((b) => [b.x, b.y, b.x + b.w, b.y + b.h]), ...rects.map((r) => [r.x, r.y, r.x + r.w, r.y + r.h])];
   let fit = "";
   let zoom = 1;

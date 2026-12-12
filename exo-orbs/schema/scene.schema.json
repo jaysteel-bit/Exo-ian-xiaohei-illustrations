@@ -276,6 +276,10 @@
           }
         }
       }
+    },
+    "artifact": {
+      "$ref": "#/$defs/artifact",
+      "description": "Required on a page spec (drawn as the artifact strip + exo-artifact JSON); not used by a lone scene render."
     }
   },
   "$defs": {
@@ -290,6 +294,68 @@
       "labelWords": 4,
       "slotChars": 14,
       "minCharacterHeight": 110
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactId",
+        "date",
+        "nextStep"
+      ],
+      "description": "Artifact strip fields. Prefix by type: EXA learning-exa, FLOW learning-flow, URG urgent, MKT marketing, SALES sales, IT it-code, FIN finance, PPL people, CO company-wide; the YYYYMMDD part equals date. Enforced in scripts/lib/artifact.mjs.",
+      "properties": {
+        "artifactId": {
+          "type": "string",
+          "pattern": "^(EXA|FLOW|URG|MKT|SALES|IT|FIN|PPL|CO)-\\d{8}-\\d{3}$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "nextStep": {
+          "type": "string",
+          "description": "REQUIRED, <= 10 words: what the reader should do now."
+        },
+        "typeDetail": {
+          "type": "object",
+          "description": "urgent: owner (orb id) + deadline, both required. learning-flow: sopRef required. Others: optional source and related.",
+          "properties": {
+            "owner": {
+              "enum": [
+                "exo-ai",
+                "flow-os",
+                "deal-os",
+                "finance",
+                "exa",
+                "aura",
+                "launch",
+                "concierge"
+              ]
+            },
+            "deadline": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+            },
+            "sopRef": {
+              "type": "string",
+              "pattern": "^SOP-[A-Z]{2,6}-\\d{3}$"
+            },
+            "source": {
+              "type": "string"
+            },
+            "related": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "pattern": "^(EXA|FLOW|URG|MKT|SALES|IT|FIN|PPL|CO)-\\d{8}-\\d{3}$"
+              }
+            }
+          }
+        }
+      },
+      "allOf": []
     }
   }
 }

@@ -7,6 +7,9 @@
     "kind",
     "title",
     "type",
+    "artifactId",
+    "date",
+    "nextStep",
     "status",
     "asset"
   ],
@@ -91,6 +94,18 @@
         "object",
         "null"
       ]
+    },
+    "artifactId": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/artifactId"
+    },
+    "date": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/date"
+    },
+    "nextStep": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/nextStep"
+    },
+    "typeDetail": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/typeDetail"
     }
   }
 }

@@ -1,7 +1,17 @@
 {
   "id": "2026-12-10__flow-os__ops-become-artifacts",
   "type": "learning-exa",
-  "eyebrow": "Flow OS + EXA \u00b7 system explainer",
+  "artifact": {
+    "artifactId": "EXA-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Open the Exa Gallery and find one artifact",
+    "typeDetail": {
+      "related": [
+        "FLOW-20261211-001"
+      ]
+    }
+  },
+  "eyebrow": "Flow OS + EXA · system explainer",
   "title": "Every task leaves an artifact behind",
   "lede": "Today finished work vanishes into chats. The goal: logging happens as a byproduct of doing the work, so everything stays queryable.",
   "status": "draft",

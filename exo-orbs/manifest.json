@@ -5,8 +5,6 @@
   "entry": "SKILL.md",
   "data": "characters/roster.json",
   "build": "node scripts/build-orbs.mjs",
-  "license": "MIT (see ../LICENSE); attribution in ../NOTICE.md",
-  "derivedFrom": "https://github.com/helloianneo/ian-xiaohei-illustrations",
   "qa": "node scripts/qa-explainer.mjs page.html",
   "test": "node tests/qa-gate.test.mjs",
   "pipeline": [

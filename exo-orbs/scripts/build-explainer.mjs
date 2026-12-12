@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { renderScene, defsSvg, esc } from "./lib/scene.mjs";
 import { fontFaceCss, HAND_STACK, BODY_STACK } from "./lib/fonts.mjs";
 import { TYPES, typeError, frameCss } from "./lib/types.mjs";
+import { validateArtifact, stripSegments, artifactJson } from "./lib/artifact.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const PAGE_LIMITS = { lede: 40, caption: 25, headingWords: 8, steps: 4, stepWords: 14, sections: [2, 5], titleWords: 12 };
@@ -16,6 +17,8 @@ export function validatePage(p) {
   const e = [];
   for (const k of ["id", "title", "eyebrow", "lede", "status"]) if (!p[k]) e.push(`page missing "${k}"`);
   const te = typeError(p.type, "page"); if (te) e.push(te);
+  if (!te) validateArtifact(p.artifact, p.type).forEach((m) => e.push(`artifact: ${m}`));
+  if (p.footer !== undefined) e.push('"footer" is not allowed: pages carry the artifact strip instead');
   (p.sections || []).forEach((s, i) => { if (s.scene?.type !== undefined && s.scene.type !== p.type) e.push(`section ${i + 1} scene type "${s.scene.type}" must equal the page type "${p.type}" (or be omitted)`); });
   if (!["draft", "promoted"].includes(p.status)) e.push(`status must be "draft" or "promoted"`);
   if (words(p.title) > PAGE_LIMITS.titleWords) e.push(`title > ${PAGE_LIMITS.titleWords} words`);
@@ -36,9 +39,10 @@ const CSS = `
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#fff;color:#1b1b1b;font:400 17px/1.55 ${BODY_STACK}}
 .frame{max-width:1000px;margin:6px 4px;border-radius:16px;overflow:hidden}
-main{max-width:980px;margin:0 auto;padding:16px 7px 40px}
-@media (min-width:1020px){.frame{margin:20px auto}}
-@media (min-width:600px){main{padding:22px 20px 56px}}
+main{max-width:980px;margin:0 auto;padding:16px 7px 18px}
+@media (min-width:1020px){.frame{margin:20px auto}.strip{margin:0 30px 6px!important}}
+@media (max-width:599px){.strip .date{display:none}}
+@media (min-width:600px){main{padding:22px 20px 22px}.strip{margin:0 20px 6px}}
 .hand{font-family:${HAND_STACK}}
 .eyebrow{font:400 20px/1.2 ${HAND_STACK};color:#2563eb;margin:0 0 6px}
 h1{font:700 clamp(28px,6.4vw,46px)/1.08 ${BODY_STACK};margin:0 0 12px;letter-spacing:-.01em}
@@ -53,11 +57,14 @@ h1{font:700 clamp(28px,6.4vw,46px)/1.08 ${BODY_STACK};margin:0 0 12px;letter-spa
 .scene text{font-family:${HAND_STACK}}
 .caption{margin:8px 0 0;font-size:17px;color:#222;max-width:60ch}
 .steps{margin:10px 0 0;padding-left:1.3em;font-size:16px;color:#333;max-width:60ch}.steps li{margin:3px 0}
-footer{margin-top:48px;padding-top:14px;border-top:1px solid #ddd;font-size:13px;color:#666}
+.strip{margin:0 7px 5px;padding:4px 0 0;border-top:1px solid #e4e4e4;font:400 11.5px/14px ${BODY_STACK};color:#5b5b5b;letter-spacing:.01em}
+.strip{display:flex;flex-wrap:wrap;gap:0 12px}
+.strip span{white-space:nowrap}.strip .next{white-space:normal}.strip .id{font-variant-numeric:tabular-nums;color:#444}.strip .key{color:#1b1b1b;font-weight:700}.strip .next b{color:#1b1b1b;font-weight:700}
 @media (min-width:900px){.panel{margin-top:54px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
+const stripHtml = (page) => stripSegments(page.artifact, page.type).map(([label, value, cls]) => `<span class="${cls}">${label ? `<b>${esc(label)}</b> ` : ""}${esc(value)}</span>`).join("");
 const dot = (t) => (TYPES[t].gradient ? `conic-gradient(${[...TYPES[t].gradient, TYPES[t].gradient[0]].join(",")})` : TYPES[t].color);
 
 export function buildPage(page) {
@@ -77,6 +84,7 @@ export function buildPage(page) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="exo:id" content="${esc(page.id)}"><meta name="exo:type" content="${page.type}"><meta name="exo:status" content="${page.status}">
+<script type="application/json" id="exo-artifact">${JSON.stringify(artifactJson(page)).replaceAll("<", "\\u003c")}</script>
 <style>${fontFaceCss()}${CSS}</style></head>
 <body data-exo-explainer="${esc(page.id)}" data-status="${page.status}" data-type="${page.type}">
 ${sprite}
@@ -90,8 +98,8 @@ ${defsSvg()}
   <ul class="chips"><li class="chip type" data-type-chip><i style="background:${dot(page.type)}"></i>${esc(TYPES[page.type].label)}</li><li class="chip ${page.status}">${page.status}</li>${chips}</ul>
 </header>
 ${sections}
-<footer>Sketch style adapted from Ian Xiaohei Illustrations by Ian (MIT). Characters: Exo orbs. Fonts: Patrick Hand, Atkinson Hyperlegible (SIL OFL). ${esc(page.footer || "")}</footer>
 </main>
+<div class="strip" data-exo-strip>${stripHtml(page)}</div>
 </div></body></html>`;
 }
 

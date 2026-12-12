@@ -45,7 +45,7 @@ for (const [label, type, want] of [["missing", undefined, "missing"], ["unknown"
   console.log(`builder rejects ${label} type: ${ok ? "ok" : "FAIL"}`); if (!ok) bad++;
 }
 // company-wide gradient border passes; a solid fake of it is rejected
-const cw = join(tmp, "company-wide.html"); writeFileSync(cw, buildPage({ ...page, type: "company-wide" }));
+const cw = join(tmp, "company-wide.html"); writeFileSync(cw, buildPage({ ...page, type: "company-wide", artifact: { ...page.artifact, artifactId: "CO-20261211-001", typeDetail: undefined } }));
 const rc = run(cw); console.log(`company-wide gradient border passes: ${rc.code === 0 ? "ok" : "FAIL"}`); if (rc.code !== 0) { bad++; console.log(rc.out); }
 const fake = join(tmp, "company-wide-solid.html"); writeFileSync(fake, readFileSync(cw, "utf8").replace(/border:3px solid transparent;background:[^"]*border-box/, "border:5px solid #0A0A0A"));
 const rf = run(fake); const okf = rf.code === 1 && rf.out.includes("[border-color]"); console.log(`company-wide with a plain black border is rejected: ${okf ? "ok" : "FAIL"}`); if (!okf) bad++;
@@ -54,4 +54,45 @@ const thin = join(tmp, "solid-3px.html"); writeFileSync(thin, good.replace("bord
 const rt = run(thin); const okt = rt.code === 1 && rt.out.includes("[border-missing]"); console.log(`solid border left at 3px is rejected: ${okt ? "ok" : "FAIL"}`); if (!okt) bad++;
 const thick = join(tmp, "company-wide-5px.html"); writeFileSync(thick, readFileSync(cw, "utf8").replace("border:3px solid transparent", "border:5px solid transparent"));
 const rk = run(thick); const okk = rk.code === 1 && rk.out.includes("[border-missing]"); console.log(`company-wide spectrum thickened to 5px is rejected: ${okk ? "ok" : "FAIL"}`); if (!okk) bad++;
+
+// ---- artifact strip, exo-artifact JSON, banned text ----
+const read = (n) => readFileSync(join(root, `examples/pages/${n}.html`), "utf8");
+const jsonEdit = (fn) => (h) => h.replace(/(<script type="application\/json" id="exo-artifact">)([\s\S]*?)(<\/script>)/, (_m, a, body, c) => { const o = JSON.parse(body); fn(o); return a + JSON.stringify(o) + c; });
+const strict = {
+  "strip-removed": ["ops-become-artifacts", (h) => h.replace(/<div class="strip" data-exo-strip>[\s\S]*?<\/div>/, ""), ["strip-missing"]],
+  "json-block-removed": ["ops-become-artifacts", (h) => h.replace(/<script type="application\/json" id="exo-artifact">[\s\S]*?<\/script>/, ""), ["artifact-json-missing"]],
+  "json-block-corrupt": ["ops-become-artifacts", (h) => h.replace('{"pageId"', '{pageId'), ["artifact-json-invalid"]],
+  "next-step-over-10-words": ["ops-become-artifacts", jsonEdit((o) => { o.nextStep = "one two three four five six seven eight nine ten eleven"; }), ["next-step-long"]],
+  "next-step-missing": ["ops-become-artifacts", jsonEdit((o) => { delete o.nextStep; }), ["artifact-invalid"]],
+  "urgent-without-deadline": ["stop-and-flag", jsonEdit((o) => { delete o.typeDetail.deadline; }), ["urgent-detail"]],
+  "urgent-without-owner": ["stop-and-flag", jsonEdit((o) => { delete o.typeDetail.owner; }), ["urgent-detail"]],
+  "learning-flow-without-sop": ["sketch-to-video", jsonEdit((o) => { delete o.typeDetail; }), ["artifact-invalid"]],
+  "id-prefix-wrong-for-type": ["ops-become-artifacts", jsonEdit((o) => { o.artifactId = "URG-20261211-001"; }), ["artifact-invalid"]],
+  "attribution-text": ["ops-become-artifacts", (h) => h.replace('<div class="strip"', '<p>Sketch style adapted from Ian Xiaohei Illustrations (MIT)</p><div class="strip"'), ["banned-text"]],
+  "tool-brand-text": ["ops-become-artifacts", (h) => h.replace('<div class="strip"', '<p>Made with Codex and ChatGPT, inspired by others. Credit: someone.</p><div class="strip"'), ["banned-text"]],
+  "old-footer-back": ["ops-become-artifacts", (h) => h.replace("</main>", "</main><footer>about this page</footer>"), ["banned-text"]],
+  "strip-too-tall": ["ops-become-artifacts", (h) => h.replace("</style>", ".strip{line-height:44px!important}</style>"), ["strip-too-tall"]],
+  "strip-font-too-big": ["ops-become-artifacts", (h) => h.replace("</style>", ".strip{font-size:15px!important}</style>"), ["strip-font"]],
+};
+for (const [name, [base, fn, codes]] of Object.entries(strict)) {
+  const f = join(tmp, `${name}.html`); writeFileSync(f, fn(read(base)));
+  const r = run(f);
+  const missing = codes.filter((c) => !r.out.includes(`[${c}]`));
+  const ok = r.code === 1 && missing.length === 0;
+  console.log(`bad fixture "${name}" is rejected with ${codes.join("+")}: ${ok ? "ok" : "FAIL " + (r.code === 0 ? "(passed!)" : "missing " + missing.join(","))}`);
+  if (!ok) { bad++; console.log(r.out.split("\n").filter((l) => l.includes("FAIL")).join("\n")); }
+}
+for (const n of ["pricing-finance-deal-os", "sketch-to-video", "stop-and-flag"]) { const r = run(join(root, `examples/pages/${n}.html`)); console.log(`gold page ${n} passes: ${r.code === 0 ? "ok" : "FAIL"}`); if (r.code) { bad++; console.log(r.out); } }
+// builder refuses bad artifacts
+const bp = (patch) => { try { buildPage({ ...page, ...patch }); return ""; } catch (e) { return e.message; } };
+for (const [label, patch, want] of [
+  ["no artifact", { artifact: undefined }, "artifact is missing"],
+  ["11-word nextStep", { artifact: { ...page.artifact, nextStep: "a b c d e f g h i j k" } }, "max 10"],
+  ["a footer field", { footer: "credits" }, "footer"],
+  ["urgent without owner/deadline", { type: "urgent", artifact: { artifactId: "URG-20261211-001", date: "2026-12-11", nextStep: "Stop now" } }, "urgent needs"],
+  ["learning-flow without sopRef", { type: "learning-flow", artifact: { artifactId: "FLOW-20261211-001", date: "2026-12-11", nextStep: "Do it" } }, "sopRef"],
+]) { const m = bp(patch); const ok = m.includes(want); console.log(`builder rejects ${label}: ${ok ? "ok" : "FAIL " + m.slice(0, 120)}`); if (!ok) bad++; }
+// the example pages carry no banned text and have a strip: static check on the source too
+const banned = /\b(?:ian|xiaohei|credits?|inspired|codex|chatgpt)\b|\bMIT\b/i;
+for (const n of ["ops-become-artifacts", "pricing-finance-deal-os", "sketch-to-video", "stop-and-flag"]) { const h = read(n).replace(/<style>[\s\S]*?<\/style>/, ""); const ok = !banned.test(h) && h.includes("data-exo-strip") && !h.includes("<footer"); console.log(`example ${n} has strip, no footer, no attribution text: ${ok ? "ok" : "FAIL"}`); if (!ok) bad++; }
 process.exit(bad ? 1 : 0);

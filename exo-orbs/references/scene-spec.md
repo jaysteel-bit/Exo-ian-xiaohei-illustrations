@@ -21,6 +21,9 @@ One JSON object per drawing (`schema/scene.schema.json`, enforced by `scripts/li
 
 `type` is required (explainer type, sets the page border; see `references/border-legend.md`). Unsure: `"learning-exa"`. Inside a page spec the scene may omit it, but it must equal the page `type`. `render-scene.mjs` refuses a scene without a type and draws the border around the PNG/SVG.
 
+## Page-level `artifact` (required in a page spec)
+A page spec also carries `artifact` (`artifactId`, `date`, `nextStep`, `typeDetail`); the builder draws it as the artifact strip and as the `exo-artifact` JSON block. Rules and per-type requirements (urgent: owner + deadline, learning-flow: sopRef): `SKILL.md` section "Artifact strip" and `schema/scene.schema.json` `$defs.artifact`. There is no `footer` field.
+
 ## Hard limits (the renderer refuses anything beyond these)
 | Thing | Limit |
 |---|---|

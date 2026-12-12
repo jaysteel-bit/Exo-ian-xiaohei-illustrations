@@ -13,7 +13,8 @@
       "default": true,
       "decidedBy": "jay",
       "meaning": "Gallery and overall learning: how things work, orientation, concepts. The default, most explainers are this.",
-      "useWhen": "unsure, or anything that teaches rather than directs"
+      "useWhen": "unsure, or anything that teaches rather than directs",
+      "idPrefix": "EXA"
     },
     {
       "id": "learning-flow",
@@ -22,7 +23,8 @@
       "colorName": "Flow OS navy",
       "decidedBy": "jay",
       "meaning": "Task-learning: actions, doing, step-by-step how-to for a job.",
-      "useWhen": "the reader will go and do the task next"
+      "useWhen": "the reader will go and do the task next",
+      "idPrefix": "FLOW"
     },
     {
       "id": "urgent",
@@ -32,7 +34,8 @@
       "decidedBy": "jay",
       "meaning": "Urgent and/or important: a problem in a business process or workflow, a difficult endeavor or issue (client, system, etc.) where a human or AI must take caution.",
       "useWhen": "someone should stop and read this before acting",
-      "note": "Same red as the red callout ink in drawings (#dc2626). The border is the page frame and the callout is a word inside a drawing, and every page also carries a type chip with the name, so color is never the only signal. Keep red callouts for the single warning in a drawing; do not rely on them to mean the page is urgent."
+      "note": "Same red as the red callout ink in drawings (#dc2626). The border is the page frame and the callout is a word inside a drawing, and every page also carries a type chip with the name, so color is never the only signal. Keep red callouts for the single warning in a drawing; do not rely on them to mean the page is urgent.",
+      "idPrefix": "URG"
     },
     {
       "id": "marketing",
@@ -41,7 +44,8 @@
       "colorName": "Exo Launch orange",
       "decidedBy": "jay",
       "meaning": "Marketing, content, campaigns, brand.",
-      "useWhen": "the topic belongs to Exo Launch"
+      "useWhen": "the topic belongs to Exo Launch",
+      "idPrefix": "MKT"
     },
     {
       "id": "sales",
@@ -50,7 +54,8 @@
       "colorName": "Deal OS emerald",
       "decidedBy": "jay",
       "meaning": "Sales-specific: pipeline, quotes, customers, deals.",
-      "useWhen": "the topic belongs to Deal OS"
+      "useWhen": "the topic belongs to Deal OS",
+      "idPrefix": "SALES"
     },
     {
       "id": "it-code",
@@ -60,7 +65,8 @@
       "decidedBy": "jay (wrote \"badge\", read as beige)",
       "meaning": "IT and code related: systems, repos, deploys, tooling.",
       "useWhen": "the reader is an engineer or the subject is infrastructure",
-      "note": "A beige darker than a pale sand so a 5px line reads on white (contrast about 2.1:1, similar to the light blue)."
+      "note": "A beige darker than a pale sand so a 5px line reads on white (contrast about 2.1:1, similar to the light blue).",
+      "idPrefix": "IT"
     },
     {
       "id": "finance",
@@ -69,7 +75,8 @@
       "colorName": "Finance forest green",
       "decidedBy": "extension",
       "meaning": "Finance: pricing math, cash, books.",
-      "useWhen": "the topic belongs to Finance"
+      "useWhen": "the topic belongs to Finance",
+      "idPrefix": "FIN"
     },
     {
       "id": "people",
@@ -78,7 +85,8 @@
       "colorName": "AURA violet",
       "decidedBy": "extension",
       "meaning": "People: hiring, talent, onboarding.",
-      "useWhen": "the topic belongs to AURA AI"
+      "useWhen": "the topic belongs to AURA AI",
+      "idPrefix": "PPL"
     },
     {
       "id": "company-wide",
@@ -94,7 +102,8 @@
       "decidedBy": "jay",
       "meaning": "Company-wide and strategy matters that span every department.",
       "useWhen": "leadership, cross-company direction, anything for everyone",
-      "note": "Not a single color: a thin repeating diagonal gradient border (blue, red, yellow, green) flowing around the frame, so every edge shows all four colors on any page length. Kept at 3px while the solid types are 5px."
+      "note": "Not a single color: a thin repeating diagonal gradient border (blue, red, yellow, green) flowing around the frame, so every edge shows all four colors on any page length. Kept at 3px while the solid types are 5px.",
+      "idPrefix": "CO"
     }
   ],
   "spectrumBorderWidthPx": 3

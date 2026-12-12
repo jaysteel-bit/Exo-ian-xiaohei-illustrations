@@ -1,7 +1,5 @@
 # Sketch style (English, tool-agnostic)
 
-Adapted from Ian Xiaohei Illustrations by Ian (MIT): <https://github.com/helloianneo/ian-xiaohei-illustrations>. Ian's original is Chinese-first and Codex-specific; this version keeps his visual language and removes both constraints. His originals are archived in `references/ian-original-zh/`.
-
 ## In one line
 White paper, minimal, hand-drawn, lots of empty space, slightly absurd, like a whiteboard sketch that explains exactly one idea. Clear structure, never a manual.
 
@@ -32,6 +30,6 @@ Workflow (input, process, output) / system part (3-5 modules, one action) / befo
 Use 1-2 objects, not a pile. Never copy a previous composition unless explicitly asked.
 
 ## Fonts (HTML/SVG)
-- Sketch text: **Patrick Hand** (SIL OFL), body: **Atkinson Hyperlegible** (SIL OFL). Both are embedded as base64 woff2 by `scripts/build-explainer.mjs` (`fonts/`). No Google Fonts link, no CDN: pages work offline and on any phone.
+- Sketch text: **Patrick Hand**, body: **Atkinson Hyperlegible**. Both are embedded as base64 woff2 by `scripts/build-explainer.mjs` (`fonts/`). No Google Fonts link, no CDN: pages work offline and on any phone.
 - Stacks: `"ExoHand","Patrick Hand","Comic Neue","Segoe Print",sans-serif` and `"ExoBody","Atkinson Hyperlegible",system-ui,sans-serif`. **Never** `cursive` or `fantasy`: on phones those map to a script face, which is the "weird cursive" failure.
 - Mobile layout holds at 390px: one column, 16:9 drawing at width 100%, scene text >= 12px at that width. QA enforces it.

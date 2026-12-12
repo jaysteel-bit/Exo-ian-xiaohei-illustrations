@@ -11,7 +11,7 @@ import { fontFaceCss, HAND_STACK } from "./lib/fonts.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const roster = JSON.parse(readFileSync(join(root, "characters/roster.json"), "utf8"));
 
-// Geometry is the original Xiaohei bean (viewBox 60x84) so existing explainer pages can swap `#xh` for `#exo-orb-exo-ai` 1:1.
+// Geometry: one shared bean (viewBox 60x84); every orb is a <symbol id="exo-orb-ID"> in this sprite.
 const BEAN = "M30 4 C46 4 54 18 53 36 C52 52 46 62 30 62 C14 62 7 52 7 36 C6 18 14 4 30 4 Z";
 
 function darken(hex, f = 0.55) {
@@ -115,8 +115,7 @@ writeFileSync(
   .meta{min-height:30px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#555;margin:2px 0}
   code{font-family:inherit}
   .note{position:absolute;font-size:26px}
-  .foot{position:absolute;left:72px;right:72px;bottom:34px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:#777}
-</style></head><body>
+  </style></head><body>
 ${readFileSync(join(root, "characters/exo-orbs-symbols.svg"), "utf8")}
 <div class="sheet">
   <h1>The Exo orbs</h1>
@@ -125,7 +124,6 @@ ${readFileSync(join(root, "characters/exo-orbs-symbols.svg"), "utf8")}
   <div class="note" style="left:96px;top:640px;color:#dc2626">&uarr; the one who draws everything</div>
   <div class="note" style="left:560px;top:700px;color:#ea580c">&rarr; colors from the brand spec; Finance is new &rarr;</div>
   <div class="note" style="left:1280px;top:640px;color:#2563eb">an open ring, not a sphere</div>
-  <div class="foot">Prototype v${roster.version}. Style adapted from Ian Xiaohei Illustrations by Ian (MIT), see NOTICE.md. Department colors: Exo Enterprise/assets/brand/Department-Orb-Specs.md. Namespaces are draft; Flow OS diff-vocabulary.md wins.</div>
 </div></body></html>
 `,
 );

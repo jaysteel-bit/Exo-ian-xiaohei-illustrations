@@ -1,7 +1,18 @@
 {
   "id": "2026-12-10__finance__pricing-with-deal-os",
   "type": "finance",
-  "eyebrow": "Finance + Deal OS \u00b7 SOP explainer",
+  "artifact": {
+    "artifactId": "FIN-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Ask Finance to check the next quote",
+    "typeDetail": {
+      "source": "Deal OS quote flow",
+      "related": [
+        "EXA-20261211-001"
+      ]
+    }
+  },
+  "eyebrow": "Finance + Deal OS · SOP explainer",
   "title": "How a quote becomes a number we trust",
   "lede": "Deal OS shapes the quote. Finance checks the math before it goes out, then books it once it is signed. Illustrative only: no real prices shown.",
   "status": "draft",

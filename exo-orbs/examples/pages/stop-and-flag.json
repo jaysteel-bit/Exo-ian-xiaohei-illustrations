@@ -1,11 +1,23 @@
 {
   "id": "2026-12-10__ops__stop-and-flag",
   "type": "urgent",
+  "artifact": {
+    "artifactId": "URG-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Flag the mismatch to a person today",
+    "typeDetail": {
+      "owner": "exo-ai",
+      "deadline": "2026-12-12 09:00"
+    }
+  },
   "eyebrow": "Exo AI · caution",
   "title": "When the numbers look wrong, stop and flag it",
   "lede": "If a client is waiting and something does not add up, do not guess. Stop, say exactly what looks off, and hand it to a person.",
   "status": "draft",
-  "chips": ["Exo AI", "Concierge"],
+  "chips": [
+    "Exo AI",
+    "Concierge"
+  ],
   "sections": [
     {
       "heading": "Something does not add up",
@@ -15,34 +27,152 @@
         "alt": "Exo AI studies a screen that says mismatch through a magnifying glass.",
         "idea": "A mismatch with a client waiting means stop.",
         "metaphor": "Looking closely at a screen that shows a mismatch.",
-        "characters": [{ "ref": "exo-ai", "at": [200, 480], "h": 230, "doing": "inspecting the screen with a magnifying glass", "arms": [{ "hand": "right", "to": [330, 340] }] }],
+        "characters": [
+          {
+            "ref": "exo-ai",
+            "at": [
+              200,
+              480
+            ],
+            "h": 230,
+            "doing": "inspecting the screen with a magnifying glass",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  330,
+                  340
+                ]
+              }
+            ]
+          }
+        ],
         "props": [
-          { "ref": "magnifier", "at": [380, 360], "w": 100, "front": true },
-          { "ref": "screen", "at": [660, 420], "w": 300, "slots": { "caption": "mismatch" } },
-          { "ref": "burst", "at": [850, 240], "w": 80 }
+          {
+            "ref": "magnifier",
+            "at": [
+              380,
+              360
+            ],
+            "w": 100,
+            "front": true
+          },
+          {
+            "ref": "screen",
+            "at": [
+              660,
+              420
+            ],
+            "w": 300,
+            "slots": {
+              "caption": "mismatch"
+            }
+          },
+          {
+            "ref": "burst",
+            "at": [
+              850,
+              240
+            ],
+            "w": 80
+          }
         ],
         "arrows": [],
-        "labels": [{ "text": "client is waiting", "at": [650, 150], "color": "red" }]
+        "labels": [
+          {
+            "text": "client is waiting",
+            "at": [
+              650,
+              150
+            ],
+            "color": "red"
+          }
+        ]
       }
     },
     {
       "heading": "Stop and hand it to a person",
       "caption": "Say what looks off, attach what you saw, and wait for a human to decide.",
-      "steps": ["Stop the work.", "Write one line on what looks off.", "Send it to a person and wait."],
+      "steps": [
+        "Stop the work.",
+        "Write one line on what looks off.",
+        "Send it to a person and wait."
+      ],
       "scene": {
         "id": "handoff",
         "alt": "Exo AI hands an envelope toward the Concierge ring, which waits at the right edge.",
         "idea": "Hand the problem to a human instead of guessing.",
         "metaphor": "Passing an envelope to someone who will decide.",
         "characters": [
-          { "ref": "exo-ai", "at": [190, 480], "h": 220, "doing": "holding out a sealed envelope", "arms": [{ "hand": "right", "to": [320, 350] }] },
-          { "ref": "concierge", "at": [810, 480], "h": 230, "doing": "waiting to receive it" }
+          {
+            "ref": "exo-ai",
+            "at": [
+              190,
+              480
+            ],
+            "h": 220,
+            "doing": "holding out a sealed envelope",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  320,
+                  350
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "concierge",
+            "at": [
+              810,
+              480
+            ],
+            "h": 230,
+            "doing": "waiting to receive it"
+          }
         ],
-        "props": [{ "ref": "envelope", "at": [400, 350], "w": 120 }],
-        "arrows": [{ "from": [480, 330], "to": [690, 340], "bend": -0.15, "color": "orange" }],
+        "props": [
+          {
+            "ref": "envelope",
+            "at": [
+              400,
+              350
+            ],
+            "w": 120
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              480,
+              330
+            ],
+            "to": [
+              690,
+              340
+            ],
+            "bend": -0.15,
+            "color": "orange"
+          }
+        ],
         "labels": [
-          { "text": "stop, do not guess", "at": [230, 170], "color": "red" },
-          { "text": "a human decides", "at": [770, 170], "color": "blue" }
+          {
+            "text": "stop, do not guess",
+            "at": [
+              230,
+              170
+            ],
+            "color": "red"
+          },
+          {
+            "text": "a human decides",
+            "at": [
+              770,
+              170
+            ],
+            "color": "blue"
+          }
         ]
       }
     }

@@ -1,7 +1,15 @@
 {
   "id": "2026-12-10__exa__draft-to-promoted",
-  "type": "learning-exa",
-  "eyebrow": "EXA + Exo AI \u00b7 gallery explainer",
+  "type": "learning-flow",
+  "artifact": {
+    "artifactId": "FLOW-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Review the draft, then promote or retire it",
+    "typeDetail": {
+      "sopRef": "SOP-EXA-004"
+    }
+  },
+  "eyebrow": "EXA + Exo AI · gallery explainer",
   "title": "How a sketch earns a set-in-stone video",
   "lede": "Every explainer starts as a draft in the Exa Gallery. The ones people actually use get promoted into a short video that stays fixed.",
   "status": "draft",

@@ -8,6 +8,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { launch } from "./lib/browser.mjs";
+import { validateArtifact } from "./lib/artifact.mjs";
 import { TYPES, typeError, hexToRgb, hexToArr, isGradient, contrastOnWhite, BORDER_PX, SPECTRUM_BORDER_PX, borderPx } from "./lib/types.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,7 +16,7 @@ export const THRESH = {
   maxWordsPerParagraph: 40, maxWordsPerPanel: 80, minSceneToTextAreaDesktop: 1.2, minSceneHeightMobile: 170,
   minLabelPxMobile: 12, minSlotPxMobile: 10, minBodyPx: 13, minEmptyCells: 0.4, inkPct: [1.2, 10],
   allowedFonts: ["ExoHand", "ExoBody"],
-  minBorderContrast: 2.0, borderWidthTolerance: 0.6, // solid types must be 5px, company-wide 3px (+-0.6px)
+  stripMaxHeight: { mobile: 36, desktop: 30 }, stripFontPx: [11, 12], minBorderContrast: 2.0, borderWidthTolerance: 0.6, // solid types must be 5px, company-wide 3px (+-0.6px)
 };
 
 const args = process.argv.slice(2);
@@ -56,7 +57,7 @@ if (imagePath) {
   const ratio = png.width / png.height;
   if (Math.abs(ratio - 16 / 9) > 0.04) add("fail", "aspect", `image is ${png.width}x${png.height}; need 16:9`);
   if (s.whiteCorners < 4) add("fail", "background", "corners are not clean white (cream, grey, textured or gradient background)");
-  if (s.emptyCells < THRESH.minEmptyCells) add("fail", "whitespace", `only ${(s.emptyCells * 100).toFixed(0)}% of the frame is empty; Ian's examples keep ~50-65%`);
+  if (s.emptyCells < THRESH.minEmptyCells) add("fail", "whitespace", `only ${(s.emptyCells * 100).toFixed(0)}% of the frame is empty; reference sketches keep ~50-65%`);
   if (s.inkPct < THRESH.inkPct[0] || s.inkPct > THRESH.inkPct[1]) add("fail", "ink", `ink coverage ${s.inkPct.toFixed(1)}% outside ${THRESH.inkPct.join("-")}% (too empty or too busy)`);
   if (s.red + s.orange + s.blue < 300) add("warn", "accents", "almost no red/orange/blue annotations");
   report(imagePath);
@@ -103,7 +104,7 @@ async function inPage(page, vw, canon) {
       if (!usedFonts.has(key)) usedFonts.set(key, { el, first, weight: cs.fontWeight, size: cs.fontSize });
       if (!T.allowedFonts.includes(first)) f("fail", "font-fallback", `text rendered with "${first}" (first family), not an embedded Exo font: <${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 30)}"`);
       const px = parseFloat(cs.fontSize);
-      if (!el.closest("svg") && px < T.minBodyPx) f("fail", "font-size", `body text ${px}px < ${T.minBodyPx}px: "${el.textContent.trim().slice(0, 30)}"`);
+      if (!el.closest("svg") && !el.closest("[data-exo-strip]") && px < T.minBodyPx) f("fail", "font-size", `body text ${px}px < ${T.minBodyPx}px: "${el.textContent.trim().slice(0, 30)}"`);
     }
     for (const { first, weight, size } of usedFonts.values()) {
       if (T.allowedFonts.includes(first) && !document.fonts.check(`${weight} ${size} "${first}"`)) f("fail", "font-not-loaded", `font face ${first} ${weight} is not loaded`);
@@ -196,13 +197,52 @@ async function inPage(page, vw, canon) {
         }
       }
     }
+    // 8. artifact strip + machine-readable block + banned text
+    let artifactRaw = null, stripInfo = null;
+    {
+      artifactRaw = document.querySelector('script#exo-artifact[type="application/json"]')?.textContent ?? null;
+      const strip = document.querySelector("[data-exo-strip]");
+      if (strip) {
+        const r = strip.getBoundingClientRect(), cs = getComputedStyle(strip), fr = strip.closest("[data-exo-frame]");
+        stripInfo = { h: r.height, fs: parseFloat(cs.fontSize), ff: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(), text: strip.textContent.replace(/\s+/g, " ").trim(),
+          inFrame: !!fr, last: !!fr && fr.lastElementChild === strip, overflow: strip.scrollWidth > strip.clientWidth + 1 };
+      }
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll("style").forEach((x) => x.remove());
+      const html = clone.outerHTML;
+      const hits = new Set([...(html.match(/\b(?:ian|xiaohei|credits?|credited|inspired|codex|chatgpt)\b|小黑/gi) || []), ...(html.match(/\bMIT\b/g) || [])].map((x) => x.toLowerCase()));
+      if (hits.size) f("fail", "banned-text", `rendered page contains forbidden attribution text: ${[...hits].join(", ")}`);
+      if (clone.querySelector("footer")) f("fail", "banned-text", "pages must not have a <footer>: use the artifact strip");
+    }
     // 6. meta
     if (!document.querySelector('meta[name="viewport"]')) f("fail", "viewport", "missing <meta name=viewport>");
     if (!document.documentElement.lang) f("warn", "lang", "missing <html lang>");
     const st = document.querySelector('meta[name="exo:status"]')?.content;
     if (!["draft", "promoted"].includes(st)) f("fail", "status", `meta exo:status must be draft|promoted (got ${st})`);
-    return { out, totalWords, panels: panels.length, frameInfo };
+    return { out, totalWords, panels: panels.length, frameInfo, artifactRaw, stripInfo };
   }, { vw, canon, T: THRESH, types: TYPES_FOR_PAGE, solidPx: BORDER_PX, spectrumPx: SPECTRUM_BORDER_PX });
+}
+
+function checkArtifact(vw, raw, strip, type) {
+  const at = `${vw}px`, seen = (code, msg) => { if (!results.some((x) => x.code === code && x.msg === msg)) add("fail", code, msg, at); };
+  let art = null;
+  if (raw === null) seen("artifact-json-missing", 'missing <script type="application/json" id="exo-artifact"> block');
+  else { try { art = JSON.parse(raw); } catch (e) { seen("artifact-json-invalid", `exo-artifact JSON does not parse: ${e.message}`); } }
+  if (!strip) seen("strip-missing", "missing the artifact strip ([data-exo-strip])");
+  else {
+    if (!strip.inFrame || !strip.last) seen("strip-missing", "the artifact strip must be the last element inside the type border frame");
+    if (strip.h > (vw < 600 ? THRESH.stripMaxHeight.mobile : THRESH.stripMaxHeight.desktop)) seen("strip-too-tall", `artifact strip is ${strip.h.toFixed(0)}px tall at ${vw}px (max ${vw < 600 ? THRESH.stripMaxHeight.mobile : THRESH.stripMaxHeight.desktop})`);
+    if (strip.fs < THRESH.stripFontPx[0] || strip.fs > THRESH.stripFontPx[1]) seen("strip-font", `artifact strip font is ${strip.fs}px; must be ${THRESH.stripFontPx.join("-")}px`);
+    if (strip.ff !== "ExoBody") seen("strip-font", `artifact strip font is "${strip.ff}"; must be the embedded body font (ExoBody)`);
+    if (strip.overflow) seen("strip-overflow", "artifact strip text overflows its box");
+  }
+  if (art && type) {
+    if (art.type !== type) seen("artifact-json-invalid", `exo-artifact type "${art.type}" != meta exo:type "${type}"`);
+    const { pageId, type: _t, title, status, ...fields } = art;
+    for (const m of validateArtifact(fields, type)) seen(/nextStep has/.test(m) ? "next-step-long" : /^urgent/.test(m) ? "urgent-detail" : "artifact-invalid", m);
+    if (strip && fields.artifactId && !(strip.text.includes(fields.artifactId) && strip.text.includes(String(fields.nextStep)))) seen("strip-mismatch", "the strip text does not show the artifactId and nextStep from the JSON block");
+    if (!pageId || !title || !["draft", "promoted"].includes(status)) seen("artifact-json-invalid", "exo-artifact needs pageId, title and status draft|promoted");
+  }
 }
 
 if (target && !imagePath) {
@@ -219,7 +259,8 @@ if (target && !imagePath) {
     await page.goto("file://" + file);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
-    const { out, totalWords, panels, frameInfo } = await inPage(page, vw, canon);
+    const { out, totalWords, panels, frameInfo, artifactRaw, stripInfo } = await inPage(page, vw, canon);
+    checkArtifact(vw, artifactRaw, stripInfo, await page.locator('meta[name="exo:type"]').getAttribute("content").catch(() => null));
     out.forEach((r) => { if (!results.some((x) => x.code === r.code && x.msg === r.msg)) add(r.level, r.code, r.msg, `${vw}px ${r.where}`.trim()); });
     await page.screenshot({ path: join(outDir, `${name}-${vw}.png`), fullPage: true });
     summary[vw] = { totalWords, panels };
