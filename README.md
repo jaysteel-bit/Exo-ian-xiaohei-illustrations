@@ -51,6 +51,7 @@ examples/
 
 Internal use only (private, unlicensed).
 
-*Prototype status: characters and docs are a first pass for review. Department colors follow Exo's internal brand specs; namespaces are draft.*
+*Prototype status: characters and docs are a first pass for review - and need way more upgrading and iteration to match (ian-xiaohei-illustrations
+ like) output and usefulness for Exo. Department colors follow Exo's internal brand specs; namespaces are draft.*
 
 **PROPRIETARY SOLE USE OF IP TO EXO HOLDINGS AND EXO ENTERPRISE ONLY**
