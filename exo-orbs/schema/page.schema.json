@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exo page spec (several scenes + artifact strip)",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "artifact",
+    "eyebrow",
+    "title",
+    "lede",
+    "status",
+    "sections"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "$ref": "scene.schema.json#/properties/type"
+    },
+    "artifact": {
+      "$ref": "scene.schema.json#/$defs/artifact"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "<= 12 words"
+    },
+    "lede": {
+      "type": "string",
+      "description": "<= 40 words"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "promoted"
+      ]
+    },
+    "chips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "heading",
+          "scene"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "scene": {
+            "$ref": "scene.schema.json"
+          }
+        }
+      }
+    }
+  },
+  "not": {
+    "required": [
+      "footer"
+    ]
+  }
+}

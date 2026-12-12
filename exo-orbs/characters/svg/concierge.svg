@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 84" width="240" height="336" role="img" aria-label="Exo Concierge">
+  <title>Exo Concierge: Always-on monitoring / client care (cross-department)</title>
+  <defs><filter id="ink" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#ink)">
+  <ellipse cx="30" cy="32" rx="20.5" ry="26" fill="none" stroke="#94A3B8" stroke-width="9.4"/>
+  <ellipse cx="30" cy="32" rx="20.5" ry="26" fill="none" stroke="#CBD5E1" stroke-width="6.6"/>
+  <path d="M14 44 C15 52 21 56.5 30 57" fill="none" stroke="#E6C873" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".9"/>
+  <path d="M13 24 C14 14 21 8.5 28 8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="23.2" cy="7.9" r="2.3" fill="#1e293b"/><circle cx="36.8" cy="7.9" r="2.3" fill="#1e293b"/>
+  <path d="M24 57 L21 82 M36 57 L39 82" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+</svg>

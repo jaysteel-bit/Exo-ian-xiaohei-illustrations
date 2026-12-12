@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exa Gallery entry",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "type",
+    "artifactId",
+    "date",
+    "nextStep",
+    "status",
+    "asset"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "sketch",
+        "explainer",
+        "sop",
+        "character"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "learning-exa",
+        "learning-flow",
+        "urgent",
+        "marketing",
+        "sales",
+        "it-code",
+        "finance",
+        "people",
+        "company-wide"
+      ],
+      "description": "REQUIRED. Border type; default learning-exa when unsure."
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "departments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mode": {
+      "enum": [
+        "feature",
+        "sop",
+        "system",
+        "decision"
+      ]
+    },
+    "asset": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "promoted"
+      ]
+    },
+    "qa": {
+      "type": "object"
+    },
+    "promotion": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "artifactId": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/artifactId"
+    },
+    "date": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/date"
+    },
+    "nextStep": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/nextStep"
+    },
+    "typeDetail": {
+      "$ref": "scene.schema.json#/$defs/artifact/properties/typeDetail"
+    }
+  }
+}

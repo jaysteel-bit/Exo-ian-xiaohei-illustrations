@@ -1,0 +1,344 @@
+{
+  "id": "2026-12-10__finance__pricing-with-deal-os",
+  "type": "finance",
+  "artifact": {
+    "artifactId": "FIN-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Ask Finance to check the next quote",
+    "typeDetail": {
+      "source": "Deal OS quote flow",
+      "related": [
+        "EXA-20261211-001"
+      ]
+    }
+  },
+  "eyebrow": "Finance + Deal OS · SOP explainer",
+  "title": "How a quote becomes a number we trust",
+  "lede": "Deal OS shapes the quote. Finance checks the math before it goes out, then books it once it is signed. Illustrative only: no real prices shown.",
+  "status": "draft",
+  "chips": [
+    "Deal OS",
+    "Finance"
+  ],
+  "sections": [
+    {
+      "heading": "Deal OS drafts the quote",
+      "caption": "A customer asks for a price. Deal OS writes a first draft, clearly marked as not final.",
+      "scene": {
+        "id": "quote",
+        "alt": "An envelope arrives from the left. Deal OS holds up a price tag labelled quote.",
+        "idea": "A customer request becomes a draft price.",
+        "metaphor": "An envelope comes in and a price tag goes out.",
+        "characters": [
+          {
+            "ref": "deal-os",
+            "at": [
+              470,
+              480
+            ],
+            "h": 240,
+            "doing": "holding up the draft price tag",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  622,
+                  330
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "envelope",
+            "at": [
+              130,
+              360
+            ],
+            "w": 120
+          },
+          {
+            "ref": "tag",
+            "at": [
+              690,
+              330
+            ],
+            "w": 190,
+            "slots": {
+              "text": "quote"
+            }
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              210,
+              330
+            ],
+            "to": [
+              350,
+              360
+            ],
+            "bend": 0.15,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "customer asks",
+            "at": [
+              140,
+              250
+            ],
+            "color": "orange"
+          },
+          {
+            "text": "draft, not final",
+            "at": [
+              700,
+              170
+            ],
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Finance weighs it before it leaves",
+      "caption": "Finance checks cost against price. If the price pan does not win, the quote goes back to Deal OS.",
+      "steps": [
+        "Deal OS hands over the draft.",
+        "Finance puts cost and price on the scale.",
+        "Price must clearly outweigh cost."
+      ],
+      "scene": {
+        "id": "scale",
+        "alt": "Deal OS hands a price tag to Finance, who weighs coins against a price tag on a balance scale.",
+        "idea": "Finance checks that the price clearly beats the cost.",
+        "metaphor": "A balance scale with cost on one pan and price on the other.",
+        "characters": [
+          {
+            "ref": "deal-os",
+            "at": [
+              105,
+              480
+            ],
+            "h": 190,
+            "doing": "handing the draft quote over",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  232,
+                  360
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "finance",
+            "at": [
+              400,
+              480
+            ],
+            "h": 220,
+            "doing": "adjusting the scale",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  535,
+                  330
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "tag",
+            "at": [
+              290,
+              360
+            ],
+            "w": 120,
+            "slots": {
+              "text": "quote"
+            }
+          },
+          {
+            "ref": "scale",
+            "at": [
+              720,
+              480
+            ],
+            "w": 320,
+            "opts": {
+              "tilt": -0.55,
+              "pans": [
+                "coins",
+                "tag"
+              ]
+            }
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              310,
+              270
+            ],
+            "to": [
+              380,
+              250
+            ],
+            "bend": -0.2,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "cost",
+            "at": [
+              590,
+              190
+            ],
+            "color": "black"
+          },
+          {
+            "text": "price",
+            "at": [
+              860,
+              190
+            ],
+            "color": "black"
+          },
+          {
+            "text": "count it twice",
+            "at": [
+              250,
+              160
+            ],
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Signed means booked, once",
+      "caption": "When the customer signs, Deal OS stamps it and Finance writes exactly one line in the books.",
+      "steps": [
+        "Customer signs.",
+        "Deal OS stamps the quote.",
+        "Finance adds one ledger line."
+      ],
+      "scene": {
+        "id": "book",
+        "alt": "Deal OS stamps a signed paper. Finance writes it into an open ledger.",
+        "idea": "Each signed deal becomes one line in the books.",
+        "metaphor": "A stamp on a paper, then one ledger line.",
+        "characters": [
+          {
+            "ref": "deal-os",
+            "at": [
+              170,
+              480
+            ],
+            "h": 210,
+            "doing": "stamping the signed quote",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  292,
+                  320
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "finance",
+            "at": [
+              520,
+              480
+            ],
+            "h": 210,
+            "doing": "writing the ledger line",
+            "arms": [
+              {
+                "hand": "left",
+                "to": [
+                  650,
+                  360
+                ]
+              }
+            ],
+            "flip": true
+          }
+        ],
+        "props": [
+          {
+            "ref": "stamp",
+            "at": [
+              300,
+              330
+            ],
+            "w": 70
+          },
+          {
+            "ref": "paper",
+            "at": [
+              350,
+              480
+            ],
+            "w": 80
+          },
+          {
+            "ref": "ledger",
+            "at": [
+              790,
+              480
+            ],
+            "w": 300,
+            "slots": {
+              "left": "signed"
+            }
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              400,
+              400
+            ],
+            "to": [
+              640,
+              410
+            ],
+            "bend": -0.25,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "price locked",
+            "at": [
+              270,
+              210
+            ],
+            "color": "red"
+          },
+          {
+            "text": "one deal, one line",
+            "at": [
+              790,
+              250
+            ],
+            "color": "blue"
+          }
+        ]
+      }
+    }
+  ]
+}

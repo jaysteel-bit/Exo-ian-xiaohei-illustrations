@@ -1,0 +1,171 @@
+{
+  "$comment": "Source of truth for the Exo orb characters. Edit this file, then run `node scripts/build-orbs.mjs`. Colors/roles come from Exo Enterprise/assets/brand/Department-Orb-Specs.md + EXO-AI-Character-Spec.md + company-ssot/17-brand-book-v3.md section 11. 'namespace' values are DRAFT: diff-vocabulary.md in Flow OS wins.",
+  "version": "0.2.0-prototype",
+  "characters": [
+    {
+      "id": "exo-ai",
+      "name": "Exo AI",
+      "kind": "core",
+      "form": "bean",
+      "department": "Orchestrator / brand intelligence",
+      "namespace": null,
+      "product": "Exo (AI executive assistant)",
+      "color": {
+        "name": "Obsidian black",
+        "base": "#0A0A0A",
+        "range": [
+          "#0A0A0A",
+          "#0A0A0A"
+        ]
+      },
+      "oneWord": "Presence",
+      "role": "The narrator and the hand on every sketch. Present in every scene, never leaves.",
+      "replaces": "the original sketch blob",
+      "essence": "opaque, total black",
+      "fullName": "Exo AI"
+    },
+    {
+      "id": "flow-os",
+      "name": "Flow OS",
+      "kind": "department",
+      "form": "bean",
+      "department": "Operations",
+      "namespace": "ops",
+      "product": "Flow OS",
+      "color": {
+        "name": "Deep navy",
+        "base": "#1A2F6E",
+        "range": [
+          "#0D1B4A",
+          "#1A2F6E"
+        ]
+      },
+      "oneWord": "Foundation",
+      "role": "The operating layer everything else attaches to. Steady, always on.",
+      "essence": "slow navy currents inside"
+    },
+    {
+      "id": "deal-os",
+      "name": "Deal OS",
+      "kind": "department",
+      "form": "bean",
+      "department": "Revenue / sales",
+      "namespace": "sales",
+      "product": "Deal OS",
+      "color": {
+        "name": "Emerald",
+        "base": "#10B981",
+        "range": [
+          "#047857",
+          "#10B981"
+        ]
+      },
+      "oneWord": "Momentum",
+      "role": "Pipeline, deals, follow-up. The most saturated orb in the family.",
+      "essence": "crystalline emerald facets"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "fullName": "Exo Finance",
+      "kind": "department",
+      "form": "bean",
+      "department": "Finance (pricing math, cash, books)",
+      "namespace": "finance",
+      "product": "Finance (no standalone product yet)",
+      "color": {
+        "name": "Deep forest green",
+        "base": "#14532D",
+        "range": [
+          "#14532D",
+          "#166534"
+        ]
+      },
+      "oneWord": "Discipline",
+      "role": "Counts everything twice. Pricing, margin, cash, the books. Calm, exact, never in a hurry.",
+      "essence": "stacked champagne coins",
+      "colorNote": "Chosen to stay clearly apart from Deal OS emerald #10B981: hue ~142 vs ~160 and much darker (CIE L 31 vs 63). Min CIE76 distance to any other orb is 43 (Deal OS); black Exo AI is 44."
+    },
+    {
+      "id": "exa",
+      "name": "EXA",
+      "kind": "department",
+      "form": "bean",
+      "department": "Knowledge / training / living SOPs",
+      "namespace": "knowledge",
+      "product": "Exo Academy",
+      "color": {
+        "name": "Sky blue",
+        "base": "#60A5FA",
+        "range": [
+          "#3B82F6",
+          "#60A5FA"
+        ]
+      },
+      "oneWord": "Clarity",
+      "role": "Institutional memory: lessons, SOPs, the library of knowledge.",
+      "essence": "contained clouds",
+      "fullName": "Exo Academy"
+    },
+    {
+      "id": "aura",
+      "name": "AURA AI",
+      "kind": "department",
+      "form": "bean",
+      "department": "People (hiring, talent, onboarding)",
+      "namespace": "hr",
+      "product": "AURA AI",
+      "color": {
+        "name": "Electric violet",
+        "base": "#7C3AED",
+        "range": [
+          "#5B21B6",
+          "#7C3AED"
+        ]
+      },
+      "oneWord": "Discernment",
+      "role": "Perception and discernment about people, before and after hiring. Rare, premium.",
+      "essence": "contained nebula"
+    },
+    {
+      "id": "launch",
+      "name": "Exo Launch",
+      "kind": "department",
+      "form": "bean",
+      "department": "Marketing / content / demand gen",
+      "namespace": "brand",
+      "product": "Exo Launch",
+      "color": {
+        "name": "Coral orange",
+        "base": "#F97316",
+        "range": [
+          "#EA580C",
+          "#F97316"
+        ]
+      },
+      "oneWord": "Projection",
+      "role": "Broadcast and visibility. The warmest orb in the family.",
+      "essence": "contained fire"
+    },
+    {
+      "id": "concierge",
+      "name": "Exo Concierge",
+      "kind": "department",
+      "form": "ring",
+      "department": "Always-on monitoring / client care (cross-department)",
+      "namespace": "ops-wide",
+      "product": "Exo Concierge",
+      "color": {
+        "name": "Silver pearl",
+        "base": "#CBD5E1",
+        "range": [
+          "#CBD5E1",
+          "#E2E8F0"
+        ]
+      },
+      "oneWord": "Vigilance",
+      "role": "The immune system. An open ring, not a sphere; it holds the others inside its arc.",
+      "essence": "pearl halo, faint champagne glint"
+    }
+  ]
+}

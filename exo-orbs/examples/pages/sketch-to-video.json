@@ -1,0 +1,324 @@
+{
+  "id": "2026-12-10__exa__draft-to-promoted",
+  "type": "learning-flow",
+  "artifact": {
+    "artifactId": "FLOW-20261211-001",
+    "date": "2026-12-11",
+    "nextStep": "Review the draft, then promote or retire it",
+    "typeDetail": {
+      "sopRef": "SOP-EXA-004"
+    }
+  },
+  "eyebrow": "EXA + Exo AI · gallery explainer",
+  "title": "How a sketch earns a set-in-stone video",
+  "lede": "Every explainer starts as a draft in the Exa Gallery. The ones people actually use get promoted into a short video that stays fixed.",
+  "status": "draft",
+  "chips": [
+    "EXA",
+    "Exo AI"
+  ],
+  "sections": [
+    {
+      "heading": "Everything starts as a draft",
+      "caption": "Exo AI drops each new explainer on EXA's shelf marked draft. Nothing is locked yet.",
+      "scene": {
+        "id": "draft",
+        "alt": "Exo AI hands a page marked draft to a shelf beside EXA.",
+        "idea": "New explainers land in the gallery as drafts.",
+        "metaphor": "A page with a draft tag going onto a shelf.",
+        "characters": [
+          {
+            "ref": "exo-ai",
+            "at": [
+              130,
+              480
+            ],
+            "h": 210,
+            "doing": "carrying a draft page to the shelf",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  262,
+                  330
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "exa",
+            "at": [
+              640,
+              480
+            ],
+            "h": 190,
+            "doing": "waiting by the shelf",
+            "arms": [
+              {
+                "hand": "left",
+                "to": [
+                  560,
+                  380
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "paper",
+            "at": [
+              286,
+              340
+            ],
+            "w": 70
+          },
+          {
+            "ref": "tag",
+            "at": [
+              350,
+              270
+            ],
+            "w": 130,
+            "slots": {
+              "text": "draft"
+            }
+          },
+          {
+            "ref": "shelf",
+            "at": [
+              850,
+              490
+            ],
+            "w": 230,
+            "slots": {
+              "r1": "gallery"
+            }
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              410,
+              360
+            ],
+            "to": [
+              520,
+              360
+            ],
+            "bend": 0.1,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "not locked yet",
+            "at": [
+              610,
+              190
+            ],
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Real use earns its place",
+      "caption": "EXA keeps a tally. An explainer that people open again and again is a candidate for promotion.",
+      "steps": [
+        "People open it in real work.",
+        "EXA counts each use.",
+        "Repeated use makes it a candidate."
+      ],
+      "scene": {
+        "id": "tally",
+        "alt": "EXA writes tally marks in a ledger while Exo AI holds a magnifying glass over a page.",
+        "idea": "Repeated real use is what earns promotion.",
+        "metaphor": "A ledger with tally marks.",
+        "characters": [
+          {
+            "ref": "exa",
+            "at": [
+              210,
+              480
+            ],
+            "h": 220,
+            "doing": "keeping the tally",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  360,
+                  400
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "exo-ai",
+            "at": [
+              760,
+              480
+            ],
+            "h": 190,
+            "doing": "checking a page with a magnifying glass",
+            "arms": [
+              {
+                "hand": "left",
+                "to": [
+                  660,
+                  330
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "ledger",
+            "at": [
+              480,
+              480
+            ],
+            "w": 270,
+            "slots": {
+              "left": "used 3x"
+            }
+          },
+          {
+            "ref": "magnifier",
+            "at": [
+              640,
+              340
+            ],
+            "w": 90,
+            "front": true
+          },
+          {
+            "ref": "paper",
+            "at": [
+              880,
+              400
+            ],
+            "w": 80
+          }
+        ],
+        "arrows": [],
+        "labels": [
+          {
+            "text": "used in real work",
+            "at": [
+              470,
+              190
+            ],
+            "color": "orange"
+          },
+          {
+            "text": "worth keeping?",
+            "at": [
+              840,
+              250
+            ],
+            "color": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Promoted means fixed and filmed",
+      "caption": "After a human approves, the same sketch becomes a short video. From then on it does not change.",
+      "steps": [
+        "A human approves it.",
+        "It becomes a short video.",
+        "The gallery marks it promoted."
+      ],
+      "scene": {
+        "id": "promote",
+        "alt": "Exo AI presses an approval stamp next to a video screen with a play button.",
+        "idea": "Approval turns a sketch into a fixed video.",
+        "metaphor": "A stamp pressed beside a video screen.",
+        "characters": [
+          {
+            "ref": "exo-ai",
+            "at": [
+              200,
+              480
+            ],
+            "h": 230,
+            "doing": "holding the approval stamp",
+            "arms": [
+              {
+                "hand": "right",
+                "to": [
+                  330,
+                  310
+                ]
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "ref": "stamp",
+            "at": [
+              340,
+              300
+            ],
+            "w": 76
+          },
+          {
+            "ref": "screen",
+            "at": [
+              700,
+              470
+            ],
+            "w": 340,
+            "slots": {
+              "caption": "approved"
+            }
+          },
+          {
+            "ref": "burst",
+            "at": [
+              530,
+              300
+            ],
+            "w": 60
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              400,
+              340
+            ],
+            "to": [
+              540,
+              380
+            ],
+            "bend": 0.1,
+            "color": "orange"
+          }
+        ],
+        "labels": [
+          {
+            "text": "set in stone",
+            "at": [
+              700,
+              150
+            ],
+            "color": "red"
+          },
+          {
+            "text": "same sketch, now moving",
+            "at": [
+              640,
+              530
+            ],
+            "color": "blue"
+          }
+        ]
+      }
+    }
+  ]
+}
