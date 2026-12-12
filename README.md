@@ -52,3 +52,5 @@ examples/
 Internal use only (private, unlicensed).
 
 *Prototype status: characters and docs are a first pass for review. Department colors follow Exo's internal brand specs; namespaces are draft.*
+
+**PROPRIETARY SOLE USE OF IP TO EXO HOLDINGS AND EXO ENTERPRISE ONLY**
